@@ -173,6 +173,7 @@
 
 - id: girvi-05
   folder: girvi-05
+  vote_closed: true
   vote: [KHOLO, RUKO]           # teaser vote for the next series LIFT (Part 1 on 30 Nov): 1 = KHOLO (open the lift door), 2 = RUKO (stay inside); Girvi itself ends here
   vote_aliases:
     KHOLO: [kholo, khol, khol do, kholdo, open, darwaza kholo, खोलो, खोल दो]
@@ -190,7 +191,6 @@
 
 - id: lift-01
   folder: lift-01
-  hold: true                       # posted from the PC by channels/lift/post_part.py; removed once it is live
   vote: [BOLO, CHUP]           # 1 = BOLO (answer the voice outside), 2 = CHUP (stay silent)
   vote_aliases:
     BOLO: [bolo, bol, bol do, boldo, jawab do, speak, बोलो, बोल दो]
