@@ -187,3 +187,23 @@
     Comment karo: KHOLO ya RUKO? Jo zyada, wahi Part 1 banega... 30 November, raat 8 baje.
     Yeh ek kahani hai, paise ya kanoon ki salaah nahi.
   hashtags: "#girvi #lift #yourmovestories #hindistory #storytime #hinglish #horrorstory #reels #animation"
+
+- id: lift-01
+  folder: lift-01
+  hold: true                       # posted from the PC by channels/lift/post_part.py; removed once it is live
+  vote: [BOLO, CHUP]           # 1 = BOLO (answer the voice outside), 2 = CHUP (stay silent)
+  vote_aliases:
+    BOLO: [bolo, bol, bol do, boldo, jawab do, speak, बोलो, बोल दो]
+    CHUP: [chup, chup raho, chupp, shh, silent, mat bolo, चुप, चुप रहो, मत बोलो]
+  caption: |-
+    Darwaze par kaun hai? Ek shabd likho: BOLO ya CHUP 👇
+    LIFT · Part 1 🛗 Raat ke 2:07. Lift 13 aur 14 ke beech ruk gayi. Aur bahar se koi haath se darwaza khol raha hai.
+    Alarm dabaya, koi nahi aaya. Phone mein 9% battery, ek dandi network.
+    Phir bahar se awaaz: "Bhaiya, main guard hoon. Haath do."
+    Aur usi pal phone baja... Guard Bhaiya, GATE se. 😳
+    To darwaze par kaun hai?
+
+    Atki lift ka Rule 1: andar raho. Khatra lift nahi, usse bahar nikalna hai.
+    Ab tum batao: BOLO ya CHUP? Ek shabd comment karo. Jo zyada, wahi Part 2 banega... kal raat 8 baje.
+    Yeh ek kahani hai.
+  hashtags: "#lift #yourmovestories #hindistory #storytime #hinglish #suspense #horrorstory #reels #animation"
