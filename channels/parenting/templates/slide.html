@@ -64,8 +64,8 @@ html, body { width: 1080px; height: 1350px; background: {{ brand.cream }}; }
     </div>
     {% elif kind == "outro" %}
     <div class="cta-card">
-      <div class="cta-q">Free printable for this post</div>
-      <div class="cta-row">Link in bio</div>
+      <div class="cta-q">{{ cta_q or "Free printable for this post" }}</div>
+      <div class="cta-row">{{ cta_row or "Link in bio" }}</div>
     </div>
     {% endif %}
   </div>

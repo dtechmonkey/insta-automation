@@ -1,0 +1,132 @@
+# Moving ("cinemagraph") carousel c01, made from still images only (no video clips).
+# Kept out of posts/ so the queue can't post it as a still carousel. Build: python cine.py <slide>|all
+id: c01
+topic: "Play · ages 2–3"
+# no keyword: the last slide points to the free activity book instead of a comment-for-printable box
+
+# 9:16 stills; the builder fits each picture under the slide text, so the figures just need room around them.
+still_style: >-
+  Soft watercolor illustration in a gentle children's picture-book style. Pastel palette of sage green, soft
+  peach, warm cream and dusty blue. Visible paper texture, loose soft brush edges, light washes, warm natural
+  light. Portrait orientation, 9:16 aspect ratio. Very simple, plain, uncluttered background: a soft cream
+  wall wash and a hint of floor, nothing else. The figures sit in the middle of the frame with plenty of
+  empty plain wash above and below them. Absolutely no text, letters, numbers, captions, logos or watermarks
+  anywhere in the image.
+# Every child in this post: small and young.
+child: >-
+  a small 2-year-old toddler, chubby round cheeks, baby-like face, toddler body proportions with a big head
+  and short little arms and legs, small for a two-year-old
+keep: >-
+  Change ONLY what is described. Keep EVERYTHING else identical: the same child (same face, age, size, hair
+  and clothes), every object in the same place and size, same framing and camera, same background, same
+  watercolor style, colours and paper texture. One image, same 9:16 size.
+
+slides:
+  - kind: cover
+    title: "5 things to give *instead* of a phone"
+    body: "Toddlers stay busy with these for ages"
+    prompt: >-
+      {child}, a South Asian girl with two tiny pigtails, sitting on the floor and happily banging a steel
+      katori bowl upside down with a wooden spoon held up high, laughing; a phone lies face-down on the floor
+      beside her, ignored.
+    poses:
+      down: "The girl brings the wooden spoon down so it is hitting the top of the upside-down katori, eyes squeezed shut with delight, mouth open laughing."
+    timeline: [[0, base], [0.35, down], [0.6, base], [0.95, down], [1.2, base], [2.6, down], [2.85, base], [3.2, down], [3.45, base]]
+    loop: 4.6
+  - kind: tip
+    title: "A big *cardboard box*"
+    body: "Climb in, stand up, hide, drive. It becomes whatever they imagine."
+    prompt: >-
+      {child}, a South Asian boy in a soft peach sweater, standing inside a big open cardboard box on the
+      floor, the box walls up to his tummy, both little hands resting on the front rim, looking curious. The
+      whole box is visible.
+    poses:
+      peek: "The boy has crouched down inside the box so only the top of his head, his big eyes and his little fingers on the rim show above the front rim, peeking out."
+      happy: "The boy is standing in the same place with a big open-mouthed happy smile, hands still on the rim."
+      arms: "The boy raises both arms high above his head, hands open, laughing with his mouth open."
+    edit_from: {arms: happy}
+    base: basefix  # the first still showed his leg through the box wall; Gemini repainted the box solid
+    mask_max_y: 830  # only the boy above the box rim moves; the box stays from the fixed still
+    content: [70, 330, 720, 1170]
+    timeline: [[0, base], [0.8, peek], [2.2, base], [2.6, happy], [3.3, arms], [4.5, happy], [5.1, arms], [5.9, happy], [6.7, base]]
+    hop: [happy, arms]
+    loop: 7.5
+  - kind: tip
+    title: "Play *dough* and a cutter"
+    body: "Squeezing, rolling and cutting build strong little fingers."
+    prompt: >-
+      {child}, a South Asian girl in a dusty-blue frock, sitting at a tiny low wooden table, holding a
+      child-safe wooden crinkle cutter up above a flat piece of soft peach play dough, concentrating with her
+      tongue slightly out.
+    poses:
+      press: "The girl presses the wooden crinkle cutter down into the play dough with both hands, pushing hard, lips pressed together in concentration."
+      lift: "The girl holds up a small wavy-edged cut piece of play dough in one hand, showing it, with a big proud smile; the cutter rests on the table."
+    timeline: [[0, base], [0.7, press], [1.5, base], [2.1, press], [2.9, lift], [4.6, base]]
+    loop: 5.4
+  - kind: tip
+    title: "Pouring *water*"
+    body: "Two small jugs and a tray. Spills are part of the lesson."
+    prompt: >-
+      {child}, a South Asian boy in a sage-green t-shirt, kneeling at a tiny low table with a wooden tray,
+      holding a small clear glass jug of water upright with both hands next to a little steel cup.
+    poses:
+      pour: "The boy tilts the small glass jug and a thin stream of water pours from its spout into the little steel cup, his eyes fixed on the cup."
+      proud: "The boy has put the jug down upright and looks up with a big proud smile, the little steel cup now full of water."
+    timeline: [[0, base], [0.8, pour], [2.6, proud], [4.2, base]]
+    loop: 5.0
+  - kind: tip
+    title: "Steel *katoris* to stack"
+    body: "Stack, nest, bang and topple. Kitchen bowls are the best toys."
+    prompt: >-
+      {child}, a South Asian girl in a peach frock, sitting on the floor, holding one shiny steel katori bowl
+      up in both hands above a short stack of three upside-down steel katoris in front of her.
+    poses:
+      place: "The girl places the katori on top of the stack with both hands, so the stack is now four katoris high, concentrating."
+      clap: "The stack is now four katoris high and the girl claps her little hands together, laughing with delight."
+    timeline: [[0, base], [0.9, place], [1.9, clap], [2.25, place], [2.5, clap], [2.85, place], [3.1, clap], [4.4, base]]
+    loop: 5.2
+  - kind: tip
+    title: "Washing *vegetables*"
+    body: "Real work makes them feel big. Give them a bowl and a brush."
+    prompt: >-
+      {child}, a South Asian boy in a dusty-blue t-shirt, standing on a small wooden step stool at a low
+      kitchen counter, both little hands in a steel bowl of water holding a red tomato under the water, a few
+      vegetables beside the bowl.
+    poses:
+      lift: "The boy lifts the red tomato up out of the water with both hands, water dripping from it, looking at it with wide happy eyes."
+      show: "The boy holds the wet red tomato up high towards the viewer, beaming proudly."
+    timeline: [[0, base], [0.9, lift], [2.0, show], [3.4, lift], [4.2, base]]
+    loop: 5.0
+  - kind: outro
+    title: "Want a week of *activities* like these?"
+    body: "Get our free 7-day activity book at letmetry.co.in/free-sample 💛"
+    cta_q: "Free 7-day activity book"
+    cta_row: "Link in bio"
+    prompt: >-
+      A South Asian mother sitting on the floor holding a cup of tea in both hands, smiling warmly as she
+      watches {child}, her daughter, who sits beside her stacking steel katoris; a phone lies face-down on a
+      shelf behind them.
+    poses:
+      sip: "The mother lifts the cup to her lips and takes a sip of tea, eyes softly closed, while the toddler holds a katori up and looks at her mother with a happy smile."
+    timeline: [[0, base], [1.6, sip], [3.4, base]]
+    loop: 5.0
+
+caption: |
+  “Bas phone de do, shaant ho jayega.” We've all been there. 📱
+
+  But toddlers don't need a screen to stay busy. They need something to DO with their hands. Simple, open-ended things hold their attention for surprisingly long, and every minute builds focus, fine motor skills and imagination.
+
+  The WHO recommends no screen time under age 2, and no more than 1 hour a day for ages 2–4.
+
+  5 swaps to try:
+  📦 A big cardboard box
+  🍪 Play dough and a child-safe cutter
+  💧 Pouring water between small jugs
+  🥣 Steel katoris to stack
+  🍅 Washing vegetables with you
+
+  Want more? Our free 7-day activity book has four short activities a day with things already in your kitchen. Download it at letmetry.co.in/free-sample (link in bio).
+
+  Save this for the next time you reach for the phone, and send it to a parent who needs it.
+
+hashtags: ["#screenfree", "#toddleractivities", "#montessoriathome", "#montessori", "#playbasedlearning", "#toddlerplay", "#indianmoms", "#desiparents", "#gentleparenting", "#finemotorskills", "#parentingtips", "#letmetry"]

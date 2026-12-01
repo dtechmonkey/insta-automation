@@ -8,7 +8,8 @@
   python run_posts.py --channel parenting --reel             # post the next Reel from reels/bank.yaml, plus its Story
   python run_posts.py --channel parenting --reel --dry-run   # have Instagram check every ready Reel, posting nothing
 
-Each post is posts/<id>.yaml; slide N's image is images/<id>/<id>_s<N>.jpg (or .png/.webp).
+Each post is posts/<id>.yaml; slide N's image is images/<id>/<id>_s<N>.jpg (or .png/.webp). A slide may
+instead be a finished .mp4 (a moving slide with its text already on it); it is posted as a video slide.
 Posts go out in id order, skipping any whose images aren't all there yet.
 Publishing also writes the post's printable to docs/printables/ (GitHub Pages, linked from the bio).
 """
@@ -19,12 +20,15 @@ import json
 import os
 import random
 import re
+import shutil
+import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import imageio_ffmpeg
 import yaml
 from dotenv import load_dotenv
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -33,7 +37,7 @@ from engine import host, instagram, notify, render
 
 ROOT = Path(__file__).parent
 DOCS = ROOT / "docs" / "printables"
-IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")
+IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp", ".mp4")
 REPLIES = [
     "Here you go 🌿 Tap the link in our bio → Printables → {kw}",
     "Yay! 🌿 Your printable is waiting: link in our bio → {kw}",
@@ -118,7 +122,8 @@ def build_slides(post, channel_dir, cfg):
                        "number": tip if kind == "tip" else None,
                        "title_html": highlight(s["title"]), "body": s.get("body"),
                        "keyword": post.get("keyword"), "cta_mode": cfg.get("cta_mode", "bio"),
-                       "image": data_uri(image)})
+                       "cta_q": s.get("cta_q"), "cta_row": s.get("cta_row"),  # outro card text, if set
+                       "image": None if image and image.suffix == ".mp4" else data_uri(image)})
     return slides
 
 
@@ -144,6 +149,15 @@ def render_post(post, channel_dir, cfg, out_dir):
     slides = build_slides(post, channel_dir, cfg)
     print(f"Rendering {len(slides)} slides…")
     paths = render.render_slides(slides, channel_dir / "templates", out_dir, base_context(cfg))
+    for n in range(1, len(paths) + 1):  # moving slides are finished videos: post them as they are
+        video = find_image(channel_dir, post["id"], n)
+        if video and video.suffix == ".mp4":
+            still = paths[n - 1]
+            paths[n - 1] = out_dir / f"{n:02d}.mp4"
+            shutil.copyfile(video, paths[n - 1])
+            # keep a frame as NN.jpg: the Story is built from 01.jpg
+            subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-ss", "0.3", "-i", str(video),
+                            "-frames:v", "1", "-q:v", "2", str(still)], check=True)
     (out_dir / "caption.txt").write_text(build_caption(post, cfg), encoding="utf-8")
     return paths
 

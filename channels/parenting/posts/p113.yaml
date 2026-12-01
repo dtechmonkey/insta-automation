@@ -1,0 +1,48 @@
+id: p113
+plan: "Moving carousel (cinemagraph) · 1st video-slide post"
+topic: "Play · ages 2–3"
+not_before: "2026-12-02"  # user, 1 Dec 2026: posts in place of 2 Dec carousel; the rest of the queue moves back a day
+# Slides are finished videos (images/p113/p113_sN.mp4, text included), built from still images by
+# reels/_cinemagraph_c01/cine.py. The text below is kept for the record and the Story.
+slides:
+  - kind: cover
+    title: "5 things to give *instead* of a phone"
+    body: "Toddlers stay busy with these for ages"
+  - kind: tip
+    title: "A big *cardboard box*"
+    body: "Climb in, stand up, hide, drive. It becomes whatever they imagine."
+  - kind: tip
+    title: "Play *dough* and a cutter"
+    body: "Squeezing, rolling and cutting build strong little fingers."
+  - kind: tip
+    title: "Pouring *water*"
+    body: "Two small jugs and a tray. Spills are part of the lesson."
+  - kind: tip
+    title: "Steel *katoris* to stack"
+    body: "Stack, nest, bang and topple. Kitchen bowls are the best toys."
+  - kind: tip
+    title: "Washing *vegetables*"
+    body: "Real work makes them feel big. Give them a bowl and a brush."
+  - kind: outro
+    title: "Want a week of *activities* like these?"
+    body: "Get our free 7-day activity book at letmetry.co.in/free-sample 💛"
+    cta_q: "Free 7-day activity book"
+    cta_row: "Link in bio"
+caption: |
+  “Bas phone de do, shaant ho jayega.” We've all been there. 📱
+
+  But toddlers don't need a screen to stay busy. They need something to DO with their hands. Simple, open-ended things hold their attention for surprisingly long, and every minute builds focus, fine motor skills and imagination.
+
+  The WHO recommends no screen time under age 2, and no more than 1 hour a day for ages 2–4.
+
+  5 swaps to try:
+  📦 A big cardboard box
+  🍪 Play dough and a child-safe cutter
+  💧 Pouring water between small jugs
+  🥣 Steel katoris to stack
+  🍅 Washing vegetables with you
+
+  Want more? Our free 7-day activity book has four short activities a day with things already in your kitchen. Download it at letmetry.co.in/free-sample (link in bio).
+
+  Save this for the next time you reach for the phone, and send it to a parent who needs it.
+hashtags: "#screenfree #toddleractivities #montessoriathome #montessori #playbasedlearning #toddlerplay #indianmoms #desiparents #gentleparenting #finemotorskills #parentingtips #letmetry"
