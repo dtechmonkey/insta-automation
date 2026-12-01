@@ -1,14 +1,14 @@
 # Let Me Try (parenting): posts one Reel a day from channels/parenting/reels/bank.yaml, plus its Story.
 # Cron times are UTC (IST = UTC + 5:30). The job starts 30 min early (GitHub can start late);
 # run_posts.py waits for the exact publish time in channels/parenting/config.yaml.
-#   09:30 IST start -> 10:00 IST post
-#   11:00 IST check: posts the Reel if 10:00 failed, or its Story if only that failed (a PC task also starts it at 11:00)
+#   08:30 IST start -> 09:00 IST post
+#   10:00 IST check: posts the Reel if 09:00 failed, or its Story if only that failed (a PC task also starts it at 10:00)
 name: Let Me Try - reel
 
 on:
   schedule:
-    - cron: "0 4 * * *"
-    - cron: "30 5 * * *"
+    - cron: "0 3 * * *"
+    - cron: "30 4 * * *"
   workflow_dispatch:
     inputs:
       dry_run: { description: "Have Instagram check every ready Reel, posting nothing", default: true, type: boolean }
