@@ -144,7 +144,10 @@ def build_caption(post, cfg):
 
 
 def base_context(cfg):
-    return {"brand": cfg["brand"], "name": cfg["name"], "handle": cfg["handle"]}
+    ctx = {"brand": cfg["brand"], "name": cfg["name"], "handle": cfg["handle"], "website": cfg.get("website")}
+    if cfg.get("logo"):  # path from the repo root; shown small in each slide's top-left corner
+        ctx["logo"] = data_uri(Path(__file__).parent / cfg["logo"])
+    return ctx
 
 
 def render_post(post, channel_dir, cfg, out_dir):

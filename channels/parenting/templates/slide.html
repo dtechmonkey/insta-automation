@@ -45,12 +45,20 @@ html, body { width: 1080px; height: 1350px; background: {{ brand.cream }}; }
   font-family: "Nunito", sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .03em; color: {{ brand.ink_soft }}; }
 .outro .handle span { font-size: 30px; color: {{ brand.ink }}; }
 .nw { white-space: nowrap; }
+.logo { position: absolute; top: 22px; left: 26px; height: 84px; }
+.brandbar { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; }
+.brandbar > span { display: inline-flex; align-items: center; gap: 16px; padding: 10px 30px 10px 18px; border-radius: 999px;
+  background: rgba(251,246,238,.94); box-shadow: 0 6px 20px rgba(60,55,45,.14);
+  font-family: "Nunito", sans-serif; font-weight: 700; font-size: 28px; color: {{ brand.ink_soft }}; }
+.brandbar img { height: 58px; }
+.brandbar .site { font-weight: 800; font-size: 34px; color: {{ brand.ink }}; letter-spacing: .01em; }
 </style>
 </head>
 <body>
 <div class="slide {{ kind }}">
   {% if image %}<img class="bg" src="{{ image }}">{% endif %}
   <div class="veil"></div>
+  {% if logo and not (kind == "outro" and website) %}<img class="logo" src="{{ logo }}">{% endif %}
   <div class="text">
     {% if kind == "cover" %}<div class="kicker">{{ name }}<span class="dot">•</span>{{ topic }}</div>{% endif %}
     {% if number %}<div class="num">{{ number }}</div>{% endif %}
@@ -70,6 +78,7 @@ html, body { width: 1080px; height: 1350px; background: {{ brand.cream }}; }
     {% endif %}
   </div>
   {% if kind == "cover" %}<div class="pill swipe">Swipe <b>→</b></div>
+  {% elif kind == "outro" and website %}<div class="brandbar"><span>{% if logo %}<img src="{{ logo }}">{% endif %}<b class="site">{{ website }}</b>·<span>{{ handle }}</span></span></div>
   {% elif kind == "outro" %}<div class="handle"><span>Save · Share · Follow {{ handle }}</span></div>
   {% else %}<div class="handle"><span>{{ handle }}</span></div>{% endif %}
 </div>

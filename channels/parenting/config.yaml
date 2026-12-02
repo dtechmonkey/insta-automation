@@ -1,6 +1,9 @@
 # Channel: Let Me Try — Montessori & gentle parenting (pre-written posts from posts/, images from images/)
 name: "Let Me Try"
 handle: "@letmetry.montessori"
+# Brand mark in every slide's top-left corner; the end card also shows the website (user, 2 Dec 2026)
+logo: "channels/parenting/templates/logo.png"
+website: "letmetry.co.in"
 timezone: "Asia/Kolkata"
 
 publish_times: ["19:30"]   # IST; one carousel a day (user, 27 Nov 2026)
