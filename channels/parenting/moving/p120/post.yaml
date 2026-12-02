@@ -1,0 +1,56 @@
+id: p120
+topic: Early maths · ages 2–3
+slides:
+- kind: cover
+  title: Maths before *worksheets*
+  body: 5 counting and sorting games at home
+  prompt: '{child}, a South Asian girl in a peach frock, sitting at a tiny table pointing at a small stack of three
+    rotis on a steel plate.'
+  poses:
+    count: 'The girl holds up three fingers proudly, grinning. Count the fingers carefully: exactly three fingers
+      up.'
+- kind: tip
+  title: Counting *rotis*
+  body: Touch each one as you count. “Ek, do, teen!”
+  prompt: '{child}, a South Asian boy in a sage-green t-shirt, sitting at a tiny table with three rotis laid out
+    side by side on a steel plate, pointing at the first one.'
+  poses:
+    touch: The boy touches the middle roti with one finger, counting, mouth open.
+    three: The boy touches the last roti and grins.
+- kind: tip
+  title: Matching *chappal* pairs
+  body: Find the twin. Matching comes before counting.
+  prompt: '{child}, a South Asian girl in a dusty-blue frock, sitting on the floor with a jumble of three pairs
+    of small colourful chappals.'
+  poses:
+    pair: The girl holds two matching chappals together, one in each hand, concentrating.
+    line: The chappals are lined up neatly in pairs and the girl claps.
+- kind: tip
+  title: Big spoon, *small* spoon
+  body: Sort into two katoris. Talk about size as you go.
+  prompt: '{child}, a South Asian boy in a peach t-shirt, sitting on the floor with a few big and small steel spoons
+    and two empty katoris.'
+  poses:
+    sort: The boy puts a big spoon into one katori, concentrating.
+    show: The boy holds up a big spoon and a small spoon side by side, smiling.
+- kind: tip
+  title: Pegs in a *bottle*
+  body: Drop wooden pegs into a wide bottle, then count them out.
+  prompt: '{child}, a South Asian girl in a sage-green frock, sitting on the floor holding a wooden clothes peg
+    above a clear wide-mouth plastic bottle with a few pegs inside.'
+  poses:
+    drop: The girl drops the peg into the bottle, watching it fall.
+    shake: The girl shakes the bottle of pegs with both hands, laughing.
+- kind: tip
+  title: Katoris in a *line*
+  body: Biggest to smallest. Let them fix the order.
+  prompt: '{child}, a South Asian boy in a dusty-blue t-shirt, sitting on the floor with three steel katoris of
+    different sizes in a row, holding a fourth, smallest one.'
+  poses:
+    place: The boy places the smallest katori at the end of the row, concentrating.
+    admire: The boy points along the row from biggest to smallest, smiling.
+caption: 'Maths for a 2-year-old isn''t worksheets. It''s noticing. 🔢
+
+
+  Big and small, same and different, one more: these ideas come from handling real things long before numbers on
+  paper make sense. Count out loud as you go about your day, and let your child touch what you count.'

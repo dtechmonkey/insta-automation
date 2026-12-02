@@ -1,0 +1,10 @@
+# working files: Gemini pictures, rendered slides and job lists stay local
+*/img/
+*/slides/
+*/render/
+*/preview.mp4
+*/check.jpg
+*/sheet.jpg
+*/jobs.json
+all_jobs.json
+__pycache__/

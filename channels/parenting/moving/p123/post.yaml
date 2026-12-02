@@ -1,0 +1,55 @@
+id: p123
+topic: Calm time · ages 2–3
+slides:
+- kind: cover
+  title: Calm evenings, *no screen*
+  body: 5 quiet activities before bedtime
+  prompt: '{child}, a South Asian girl in soft pyjamas, sitting on a mat in warm lamp light, gently squeezing a
+    ball of soft dough, calm.'
+  poses:
+    smile: The girl opens her hand to look at the squished dough and smiles softly.
+- kind: tip
+  title: Squeezing *dough*
+  body: Squeeze, squish, breathe out.
+  prompt: '{child}, a South Asian boy in a dusty-blue t-shirt, sitting at a tiny table holding a ball of soft dough
+    in one fist.'
+  poses:
+    squeeze: The boy squeezes the dough hard, eyes closed, dough peeking between his fingers.
+    open: The boy opens his hand to show the squished dough, smiling.
+- kind: tip
+  title: Sorting *rajma and chana*
+  body: 'Two bowls, one mix. Stay close: small beans are a choking risk.'
+  prompt: '{child}, a South Asian girl in a peach frock, sitting at a tiny table with a plate of mixed red rajma
+    and pale chana and two small empty katoris, picking up one bean.'
+  poses:
+    drop: The girl drops a red rajma bean into one katori, concentrating.
+    point: Both katoris have some beans and the girl points at them, smiling.
+- kind: tip
+  title: '*Lacing* a card'
+  body: A shoelace through holes in a cardboard shape.
+  prompt: '{child}, a South Asian boy in a sage-green t-shirt, sitting on the floor holding a cardboard star with
+    punched holes and a shoelace.'
+  poses:
+    pull: The boy pulls the lace through a hole, concentrating.
+    show: The boy holds up the laced star, proud.
+- kind: tip
+  title: '*Guess* the sound'
+  body: Shake closed dabbas of rice, dal or nothing. Eyes closed, listen.
+  prompt: '{child}, a South Asian girl in a dusty-blue frock, sitting on the floor with eyes closed, holding a small
+    closed steel dabba near her ear, two more dabbas beside her.'
+  poses:
+    shake: The girl gently shakes the dabba, eyes still closed, listening.
+    guess: The girl opens her eyes wide and points, mouth open, guessing.
+- kind: tip
+  title: A bath for *dolly*
+  body: A tub of water, a cloth and a doll. Slow and gentle.
+  prompt: '{child}, a South Asian boy in a peach t-shirt, kneeling beside a small tub of water, gently holding a
+    soft baby doll.'
+  poses:
+    wash: The boy gently wipes the doll with a small cloth, concentrating.
+    wrap: The boy has wrapped the doll in a small towel and hugs it.
+caption: 'The hour before bed doesn''t need a screen to be calm. 🌙
+
+
+  Slow, repetitive, hands-on activities help many toddlers wind down: squeezing, sorting, threading, listening.
+  Dim the lights, choose one, and do it alongside them.'

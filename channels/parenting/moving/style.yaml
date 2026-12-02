@@ -1,0 +1,42 @@
+# Shared parts of every moving carousel (see cine.py). Each post folder adds its own post.yaml.
+
+still_style: >-
+  Soft watercolor illustration in a gentle children's picture-book style. Pastel palette of sage green, soft
+  peach, warm cream and dusty blue. Visible paper texture, loose soft brush edges, light washes, warm natural
+  light. Portrait orientation, 9:16 aspect ratio. Very simple, plain, uncluttered background: a soft cream
+  wall wash and a hint of floor that fade out to plain white paper well before the edges of the picture; no
+  windows, doors or wall corners. The figures sit in the middle of the frame with plenty of empty paper above
+  and below them. Absolutely no text, letters, numbers, captions, logos or watermarks anywhere in the image.
+
+# Every child: small and young (user, 1 Dec 2026). Boys never wear a bindi.
+child: >-
+  a small 2-year-old toddler, chubby round cheeks, baby-like face, toddler body proportions with a big head
+  and short little arms and legs, small for a two-year-old
+
+keep: >-
+  Change ONLY what is described. Keep EVERYTHING else identical: the same child (same face, age, size, hair
+  and clothes), every object in the same place and size, same framing and camera, same background, same
+  watercolor style, colours and paper texture. One image, same 9:16 size.
+
+defaults:
+  keyword: BOOK
+  hashtags: "#toddleractivities #montessoriathome #montessori #screenfree #playbasedlearning #toddlerplay #indianmoms #desiparents #gentleparenting #finemotorskills #parentingtips #letmetry"
+
+# Closing slide of every post. Its pictures are made once, in p114.
+outro:
+  kind: outro
+  title: "Want *365 days* of activities like these?"
+  body: "Short daily activities with things already in your home"
+  cta_q: "Want your free 7-day copy?"
+  images_from: p114
+  images_slide: 7
+  prompt: >-
+    A South Asian mother sitting on the floor smiling, holding out a small steel cup while {child}, her
+    daughter, carefully pours water into it from a tiny glass jug, both concentrating happily.
+  poses:
+    give: "The toddler has finished pouring and proudly hands the full steel cup to her mother with both hands; the mother laughs with delight."
+
+caption_cta: |
+  💬 Comment BOOK and we'll reply with the link to our free 7-day activity book: 4 short activities a day for ages 2–3, with things already in your home.
+
+  Save this for later, and share it with a parent who needs new ideas 💛
