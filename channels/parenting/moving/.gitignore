@@ -8,3 +8,6 @@
 */jobs.json
 all_jobs.json
 __pycache__/
+*.png
+*.jpg
+*.log

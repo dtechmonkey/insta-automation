@@ -60,11 +60,15 @@ def align(img, ref):
                           borderMode=cv2.BORDER_REPLICATE)
 
 
-def paper(still, size=(H, W)):
+def paper(still, size=(H, W), plain=False):
     """Plain paper, tiled (mirrored, so no seams) from the flattest 160 px patch along the still's top edge
-    (a corner can hold a window frame or a wall edge)."""
+    (a corner can hold a window frame or a wall edge). `plain`: the still has lines everywhere (a striped
+    wall), so use its paper colour with a fine grain instead."""
     patches = [still[8:168, x:x + 160] for x in range(8, still.shape[1] - 168, 40)]
     patch = min(patches, key=lambda p: cv2.GaussianBlur(p, (0, 0), 6).std())
+    if plain:
+        grain = np.random.default_rng(1).normal(0, 2.0, (*size, 1))
+        return np.clip(np.median(patch.reshape(-1, 3), 0) + grain, 0, 255).astype(np.uint8)
     block = np.vstack([np.hstack([patch, patch[:, ::-1]]), np.hstack([patch[::-1], patch[::-1, ::-1]])])
     reps = (size[0] // block.shape[0] + 1, size[1] // block.shape[1] + 1, 1)
     return np.tile(block, reps)[:size[0], :size[1]]
@@ -191,7 +195,7 @@ def build(folder, post, cfg, n):
     colour, alpha = text_layer(folder, post, n, cfg)
     content = spec.get("content") or content_box(poses)
     fit = placement(content, top=text_bottom(alpha) + 45)
-    bg = paper(still).astype(np.float32)
+    bg = paper(still, plain=spec.get("plain_paper", False)).astype(np.float32)
     placed = [place(p.astype(np.float32), fit, bg, content) for p in poses]
     mask = place(mask, fit)[..., None]
     if "timeline" in spec:

@@ -8,6 +8,7 @@ slides:
     floor, grinning.'
   poses:
     jump: The boy jumps up in the air with arms raised, laughing.
+  plain_paper: true
 - kind: tip
   title: Pillow *tunnel*
   body: Crawl under, over, through.
