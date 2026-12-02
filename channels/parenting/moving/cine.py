@@ -45,19 +45,34 @@ def load(folder, name):
     return img
 
 
+def warp_ok(w, max_deg=1.0, max_scale=0.03):
+    """A warp that only shifts and evenly rescales a little. ECC can lock onto the moving child and
+    return a strong rotation or shear, which tilts the table and the whole scene (p115, 3 Dec 2026)."""
+    a = w[:2, :2].astype(float)
+    rot = np.degrees(np.arctan2(a[1, 0], a[0, 0]))
+    skew = np.degrees(np.arctan2(a[0, 1], a[1, 1])) + rot
+    sx, sy = np.hypot(a[0, 0], a[1, 0]), np.hypot(a[0, 1], a[1, 1])
+    return abs(rot) <= max_deg and abs(skew) <= max_deg and abs(sx - 1) <= max_scale and abs(sy - 1) <= max_scale
+
+
 def align(img, ref):
-    """Affine-align a pose edit to the still (Gemini sometimes shifts or rescales the whole picture)."""
+    """Align a pose edit to the still (Gemini sometimes shifts or rescales the whole picture). Tries an
+    affine fit, then a rotation-free fit, then a plain shift; a fit that tilts or skews the picture is
+    refused, and with none left the edit is used as it is."""
     img = cv2.resize(img, ref.shape[1::-1], interpolation=cv2.INTER_AREA)  # sizes can be off by a pixel
     g = lambda a: cv2.GaussianBlur(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), (0, 0), 3).astype(np.float32)
-    warp = np.eye(2, 3, dtype=np.float32)
-    try:
-        cv2.findTransformECC(g(ref), g(img), warp, cv2.MOTION_AFFINE,
-                             (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 300, 1e-6), None, 5)
-    except cv2.error:
-        print("  ! alignment did not converge; using the edit as it is")
-        return img
-    return cv2.warpAffine(img, warp, ref.shape[1::-1], flags=cv2.INTER_CUBIC + cv2.WARP_INVERSE_MAP,
-                          borderMode=cv2.BORDER_REPLICATE)
+    for mode in (cv2.MOTION_AFFINE, cv2.MOTION_EUCLIDEAN, cv2.MOTION_TRANSLATION):
+        warp = np.eye(2, 3, dtype=np.float32)
+        try:
+            cv2.findTransformECC(g(ref), g(img), warp, mode,
+                                 (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 300, 1e-6), None, 5)
+        except cv2.error:
+            continue
+        if warp_ok(warp) and abs(warp[0, 2]) < 0.15 * ref.shape[1] and abs(warp[1, 2]) < 0.15 * ref.shape[0]:
+            return cv2.warpAffine(img, warp, ref.shape[1::-1], flags=cv2.INTER_CUBIC + cv2.WARP_INVERSE_MAP,
+                                  borderMode=cv2.BORDER_REPLICATE)
+    print("  ! no safe alignment; using the edit as it is")
+    return img
 
 
 def paper(still, size=(H, W), plain=False):
