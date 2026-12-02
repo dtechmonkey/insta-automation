@@ -238,7 +238,7 @@ footer {{ margin-top: 32px; color: {b['ink_soft']}; font-size: 13px; }}
 <body><main>
 <h1>Free printables 🌿</h1>
 <p class="lead">Every activity and research guide from {html.escape(cfg['handle'])}. Find the keyword from the post, tap to open, print or save.</p>
-<input id="q" placeholder="Search a keyword, e.g. {html.escape(hist['posts'][-1].get('keyword', 'ALONE') if hist['posts'] else 'ALONE')}" oninput="f()">
+<input id="q" placeholder="Search a keyword, e.g. {html.escape(next((e['keyword'] for e in reversed(hist['posts']) if e.get('keyword')), 'ALONE'))}" oninput="f()">
 <div id="list">{''.join(rows) or '<p>The first printable arrives with our first post.</p>'}</div>
 <footer>{html.escape(cfg['name'])} · Montessori ideas for ages 2–4 · Free to print and share</footer>
 </main>
@@ -284,6 +284,16 @@ def publish_next(channel_dir, cfg, args):
         return
     hist = load_state(channel_dir, "history.json", {"posts": []})
     slot, target = current_slot(cfg, now)
+    if not slot and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        # GitHub's cron often starts hours off. Too early: skip (the 19:00 trigger posts on time; a job can't
+        # wait hours). Late, with nothing posted today: post now rather than miss the day.
+        first = min(cfg.get("publish_times") or ["00:00"])
+        if now.strftime("%H:%M") < first:
+            print(f"Scheduled run at {now:%H:%M} is before the {first} slot; skipping (posted by the on-time trigger).")
+            return
+        if any(p["date"] == local_date for p in hist["posts"]):
+            print(f"Already posted on {local_date}; nothing to do.")
+            return
     slot = slot or "manual"
     if slot != "manual" and any(p["date"] == local_date and p["slot"] == slot for p in hist["posts"]):
         print(f"Already posted for {local_date} {slot}; nothing to do.")

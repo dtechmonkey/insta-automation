@@ -623,6 +623,15 @@
       "keyword": "HURRY",
       "posted_at": "2026-12-01T04:06:58.020277+00:00",
       "media_id": "18151753849491671"
+    },
+    {
+      "id": "p113",
+      "date": "2026-12-02",
+      "slot": "19:30",
+      "keyword": null,
+      "posted_at": "2026-12-02T12:00:35+00:00",
+      "media_id": "18341129023274534",
+      "note": "posted 17:30 IST by a late-running cron; the run crashed before saving history (fixed 3 Dec)"
     }
   ],
   "low_queue_warned": "2026-10-17",
