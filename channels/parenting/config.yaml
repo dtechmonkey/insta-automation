@@ -5,6 +5,9 @@ timezone: "Asia/Kolkata"
 
 publish_times: ["19:30"]   # IST; one carousel a day (user, 27 Nov 2026)
 start_date: "2026-10-17"            # no posts before this day
+# Still-image posts held back as a backup while the moving carousels run (user, 2 Dec 2026): ids in this
+# range are skipped by the queue. Remove the line to post them again.
+backup_posts: ["p079", "p112"]
 
 # Prefixed to every slide's Gemini prompt (a post may override with its own `style:`)
 image_style: >-
@@ -19,6 +22,12 @@ hashtags_max: 12
 #   comment: "Comment KEYWORD ↓" (the comment bot replies, pointing to the bio link)
 #   bio:     "Free printable · link in bio" (no comment bot needed)
 cta_mode: comment
+keyword_replies:           # comment replies for keywords that aren't a printable ({kw} = the keyword)
+  BOOK:
+    - "Here you go 💛 Tap the link in our bio for your free 7-day activity book"
+    - "Yay! 🌿 Get your free 7 days at letmetry.co.in/free-sample (link in our bio)"
+    - "Sending it your way 💛 The free 7-day copy is in our bio link. Happy playing!"
+    - "Done! 🌿 Tap the link in our bio for your free 7-day activity book"
 printables_url: "https://dtechmonkey.github.io/insta-automation/printables/"   # put this in the Instagram bio
 story: true               # also share each post's cover as a "New post" Story
 low_queue_days: 3          # open a GitHub issue when fewer days of ready posts remain

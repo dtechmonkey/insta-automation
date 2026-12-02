@@ -58,7 +58,7 @@ html, body { width: 1080px; height: 1350px; background: {{ brand.cream }}; }
     {% if body %}<p class="body fit">{{ body }}</p>{% endif %}
     {% if kind == "outro" and cta_mode == "comment" and keyword %}
     <div class="cta-card">
-      <div class="cta-q">Want the free printable?</div>
+      <div class="cta-q">{{ cta_q or "Want the free printable?" }}</div>
       <div class="cta-row">Comment <span class="kw">{{ keyword }}</span></div>
       <svg class="arrow" viewBox="0 0 40 56" width="40" height="56"><path d="M20 4v44M6 34l14 14 14-14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>

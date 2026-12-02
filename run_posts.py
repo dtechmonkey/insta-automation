@@ -78,12 +78,14 @@ def save_state(channel_dir, name, data):
     (channel_dir / name).write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def ready_queue(channel_dir, hist, local_date):
+def ready_queue(channel_dir, hist, local_date, held=None):
     """Unposted posts with all their images, in id order. A post with `not_before: YYYY-MM-DD` (festival
-    greetings) waits until that day, then goes first."""
+    greetings) waits until that day, then goes first. `held` = [first, last] id range kept back as backup."""
     posted = {p["id"] for p in hist["posts"]}
     ready, dated = [], []
     for pid in all_post_ids(channel_dir):
+        if held and held[0] <= pid <= held[1]:
+            continue
         post = load_post(channel_dir, pid)
         if pid in posted or missing_images(channel_dir, post):
             continue
@@ -283,7 +285,7 @@ def publish_next(channel_dir, cfg, args):
     if slot != "manual" and any(p["date"] == local_date and p["slot"] == slot for p in hist["posts"]):
         print(f"Already posted for {local_date} {slot}; nothing to do.")
         return
-    ready = ready_queue(channel_dir, hist, local_date)
+    ready = ready_queue(channel_dir, hist, local_date, cfg.get("backup_posts"))
     if not ready:
         print("Queue is empty: no post has all its images. Skipping.")
         warn_if_queue_low(channel_dir, cfg, hist, ready, local_date)
@@ -536,7 +538,8 @@ def asks_for(text, kw):
 
 
 def reply_to_comments(channel_dir, cfg, args, days=14):
-    """Reply publicly to comments that contain the post's keyword, pointing to the printables link in bio."""
+    """Reply publicly to comments that contain the post's keyword, pointing to the link in bio (the printable,
+    or whatever `keyword_replies` in the channel config says for that keyword)."""
     hist = load_state(channel_dir, "history.json", {"posts": []})
     done = load_state(channel_dir, "replied.json", {"ids": []})
     done_ids = set(done["ids"])
@@ -551,7 +554,8 @@ def reply_to_comments(channel_dir, cfg, args, days=14):
         for c in instagram.comments(entry["media_id"], version):
             if c["id"] in done_ids or (c.get("username") or "").lower() == me or not asks_for(c.get("text", ""), kw):
                 continue
-            message = random.Random(c["id"]).choice(REPLIES).format(kw=kw)
+            replies = cfg.get("keyword_replies", {}).get(kw.upper(), REPLIES)  # e.g. BOOK -> the free book
+            message = random.Random(c["id"]).choice(replies).format(kw=kw)
             if args.dry_run:
                 print(f"  would reply to @{c.get('username')} on {entry['id']}: {message}")
             else:
