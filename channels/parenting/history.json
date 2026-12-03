@@ -632,6 +632,14 @@
       "posted_at": "2026-12-02T12:00:35+00:00",
       "media_id": "18341129023274534",
       "note": "posted 17:30 IST by a late-running cron; the run crashed before saving history (fixed 3 Dec)"
+    },
+    {
+      "id": "p122",
+      "date": "2026-12-03",
+      "slot": "19:30",
+      "keyword": "BOOK",
+      "posted_at": "2026-12-03T14:02:50.118693+00:00",
+      "media_id": "18362719282170849"
     }
   ],
   "low_queue_warned": "2026-10-17",
