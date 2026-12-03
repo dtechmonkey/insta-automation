@@ -125,6 +125,7 @@ def build_slides(post, channel_dir, cfg):
                        "title_html": highlight(s["title"]), "body": s.get("body"),
                        "keyword": post.get("keyword"), "cta_mode": cfg.get("cta_mode", "bio"),
                        "cta_q": s.get("cta_q"), "cta_row": s.get("cta_row"),  # outro card text, if set
+                       "items": s.get("items"),  # save slide: [[name, note], ...]
                        "image": None if image and image.suffix == ".mp4" else data_uri(image)})
     return slides
 
@@ -282,6 +283,9 @@ def publish_next(channel_dir, cfg, args):
     if local_date < str(cfg.get("start_date", "")) and not args.dry_run:
         print(f"Posting starts on {cfg['start_date']}; nothing to do today.")
         return
+    if cfg.get("posts_paused"):  # the user stopped carousel posting (config.yaml posts_paused)
+        print(f"Carousel posting is paused: {cfg['posts_paused']}")
+        return
     hist = load_state(channel_dir, "history.json", {"posts": []})
     slot, target = current_slot(cfg, now)
     if not slot and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
@@ -421,12 +425,6 @@ def publish_next_reel(channel_dir, cfg, args):
                 share_reel_story(channel_dir, cfg, hist, done, reel_url(channel_dir, entry), version)
                 return
         print(f"Already posted a Reel{' and its Story' if done.get('story_id') else ''} on {local_date}; nothing to do.")
-        return
-    if (os.environ.get("GITHUB_EVENT_NAME") == "schedule" and now.strftime("%H:%M") < rc["publish_time"]
-            and not current_slot(cfg, now, [rc["publish_time"]])[0]):
-        # GitHub's cron sometimes starts hours early (pp03 went out at 06:53 on 3 Dec). Skip; the 08:35 PC
-        # trigger or the 10:00 check posts it on time.
-        print(f"Scheduled run at {now:%H:%M} is too early for the {rc['publish_time']} slot; skipping.")
         return
     if local_date in [str(d) for d in rc.get("skip_dates", [])]:  # days the owner posts by hand
         print(f"{local_date} is in reels.skip_dates (posting by hand); nothing to do.")

@@ -55,11 +55,41 @@ def warp_ok(w, max_deg=1.0, max_scale=0.03):
     return abs(rot) <= max_deg and abs(skew) <= max_deg and abs(sx - 1) <= max_scale and abs(sy - 1) <= max_scale
 
 
+def zoom_fit(img, ref, small=4):
+    """Best even zoom + shift (no tilt) of the edit onto the still: try zooms 0.80-1.25, fit the shift with ECC
+    at a quarter size, keep the best match. Gemini sometimes zooms the whole scene in a redone pose."""
+    g = lambda a: cv2.GaussianBlur(cv2.cvtColor(cv2.resize(a, None, fx=1 / small, fy=1 / small, interpolation=cv2.INTER_AREA),
+                                                cv2.COLOR_BGR2GRAY), (0, 0), 2).astype(np.float32)
+    R, I = g(ref), g(img)
+    h, w = R.shape
+    best = None
+    for sc in np.arange(0.80, 1.2501, 0.01):
+        m = np.float32([[sc, 0, (1 - sc) * w / 2], [0, sc, (1 - sc) * h / 2]])  # zoom about the centre
+        Z = cv2.warpAffine(I, m, (w, h), borderMode=cv2.BORDER_REPLICATE)
+        t = np.eye(2, 3, dtype=np.float32)
+        try:
+            cc, t = cv2.findTransformECC(R, Z, t, cv2.MOTION_TRANSLATION, (3, 100, 1e-5), None, 3)
+        except cv2.error:
+            continue
+        if best is None or cc > best[0]:
+            best = (cc, sc, t[0, 2], t[1, 2])
+    if best is None:
+        return None
+    cc, sc, tx, ty = best
+    # full-size map: zoom about the centre, then subtract the found shift (ECC maps ref -> zoomed edit)
+    H, W = ref.shape[:2]
+    return float(cc), float(sc), np.float32([[sc, 0, (1 - sc) * W / 2 - tx * small], [0, sc, (1 - sc) * H / 2 - ty * small]])
+
+
 def align(img, ref):
     """Align a pose edit to the still (Gemini sometimes shifts or rescales the whole picture). Tries an
     affine fit, then a rotation-free fit, then a plain shift; a fit that tilts or skews the picture is
     refused, and with none left the edit is used as it is."""
     img = cv2.resize(img, ref.shape[1::-1], interpolation=cv2.INTER_AREA)  # sizes can be off by a pixel
+    z = zoom_fit(img, ref)
+    if z and abs(z[1] - 1) > 0.025:
+        print(f"  zoom {z[1]:.2f} fitted")
+        return cv2.warpAffine(img, z[2], ref.shape[1::-1], flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     g = lambda a: cv2.GaussianBlur(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), (0, 0), 3).astype(np.float32)
     for mode in (cv2.MOTION_AFFINE, cv2.MOTION_EUCLIDEAN, cv2.MOTION_TRANSLATION):
         warp = np.eye(2, 3, dtype=np.float32)
@@ -273,7 +303,7 @@ def jobs(folder, post):
 def export(folder, post):
     """Copy the slides (with a silent audio track, as Instagram video slides expect) and the post text
     into posts/ and images/, where run_posts.py's queue picks them up."""
-    pid = post["id"]
+    pid = post.get("export_id", post["id"])  # a recreated post replaces an unposted one
     dest = CHANNEL / "images" / pid
     dest.mkdir(parents=True, exist_ok=True)
     ff = imageio_ffmpeg.get_ffmpeg_exe()
@@ -282,7 +312,7 @@ def export(folder, post):
                         "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a",
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart",
                         str(dest / f"{pid}_s{n}.mp4")], check=True)
-    keep = ("kind", "title", "body", "cta_q", "cta_row")
+    keep = ("kind", "title", "body", "cta_q", "cta_row", "items")
     record = {"id": pid, "plan": f"Moving carousel · built from channels/parenting/moving/{pid}",
               "topic": post["topic"], "keyword": post["keyword"],
               "slides": [{k: s[k] for k in keep if k in s} for s in post["slides"]],
@@ -302,8 +332,8 @@ def main():
     for k, v in STYLE["defaults"].items():  # shared closing slide text, keyword, hashtags
         post.setdefault(k, v)
     if post["slides"][-1]["kind"] != "outro":  # the shared closing slide: comment BOOK for the free 7 days
-        post["slides"] = post["slides"] + [dict(STYLE["outro"])]
-    post["caption"] = post["caption"].rstrip() + "\n\n" + STYLE["caption_cta"].strip()
+        post["slides"] = post["slides"] + [dict(STYLE["outro"], **post.get("outro", {}))]  # a post may change the outro question
+    post["caption"] = post["caption"].rstrip() + "\n\n" + post.get("caption_cta", STYLE["caption_cta"]).strip()
     count = len(post["slides"])
     if what == "jobs":
         print(json.dumps(jobs(folder, post), ensure_ascii=False))
