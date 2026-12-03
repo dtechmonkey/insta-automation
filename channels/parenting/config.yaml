@@ -43,6 +43,18 @@ reels:                     # one a day from reels/bank.yaml; .github/workflows/p
   cover_ms: 1000           # cover frame, once the hook text has faded in
   low_bank_days: 3         # open a GitHub issue when fewer ready Reels remain
   skip_dates: []           # IST dates with no auto Reel (the owner posts by hand)
+  every_days: 2            # from 4 Dec 2026 this lane posts on alternate days; poem reels take the other days (user, 3 Dec)
+  days_from: "2026-12-04"
+
+reels_poem:                # poem reels from reels/bank_poem.yaml, every other day from 3 Dec 2026 (set by the user 3 Dec)
+  publish_time: "09:00"    # IST, same job as the daily reel; only one of the two lanes posts on a given day
+  every_days: 2
+  days_from: "2026-12-03"
+  story: true
+  share_to_feed: true
+  cover_ms: 1000
+  low_bank_days: 2
+  skip_dates: []
 
 brand:
   cream: "#FBF6EE"
