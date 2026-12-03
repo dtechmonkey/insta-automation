@@ -6,7 +6,6 @@ logo: "channels/parenting/templates/logo.png"
 website: "letmetry.co.in"
 timezone: "Asia/Kolkata"
 
-posts_paused: "user, 3 Dec 2026 16:20: carousels being recreated with the new carousel-craft skill; remove this line to restart"
 publish_times: ["19:30"]   # IST; one carousel a day (user, 27 Nov 2026)
 start_date: "2026-10-17"            # no posts before this day
 # Still-image posts held back as a backup while the moving carousels run (user, 2 Dec 2026): ids in this
