@@ -895,5 +895,16 @@
       "story_id": "17897473188437253",
       "deleted": "2026-11-29: removed by the owner (the boy had a bindi); reposted with the fixed video"
     }
+  ],
+  "reels_poem": [
+    {
+      "id": "r039",
+      "date": "2026-12-03",
+      "slot": "manual",
+      "keyword": "WORDS",
+      "media_id": "18363947827222894",
+      "posted_at": "2026-12-03T04:14:09.546523+00:00",
+      "story_id": "18101122253402324"
+    }
   ]
 }
