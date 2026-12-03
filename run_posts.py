@@ -422,6 +422,12 @@ def publish_next_reel(channel_dir, cfg, args):
                 return
         print(f"Already posted a Reel{' and its Story' if done.get('story_id') else ''} on {local_date}; nothing to do.")
         return
+    if (os.environ.get("GITHUB_EVENT_NAME") == "schedule" and now.strftime("%H:%M") < rc["publish_time"]
+            and not current_slot(cfg, now, [rc["publish_time"]])[0]):
+        # GitHub's cron sometimes starts hours early (pp03 went out at 06:53 on 3 Dec). Skip; the 08:35 PC
+        # trigger or the 10:00 check posts it on time.
+        print(f"Scheduled run at {now:%H:%M} is too early for the {rc['publish_time']} slot; skipping.")
+        return
     if local_date in [str(d) for d in rc.get("skip_dates", [])]:  # days the owner posts by hand
         print(f"{local_date} is in reels.skip_dates (posting by hand); nothing to do.")
         return

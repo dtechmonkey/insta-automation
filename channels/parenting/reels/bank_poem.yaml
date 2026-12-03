@@ -1,0 +1,68 @@
+# Poem reel bank (lane reels_poem in config.yaml): one poem reel every other day from 3 Dec 2026, at 09:00 IST,
+# alternating Hindi and English (set by the user 3 Dec 2026). Mishti and Mumma and other reels fill the days in
+# between from bank.yaml. Same rules as bank.yaml: `folder` holds reel.mp4; an entry with `hold` is skipped.
+# English poem reels go between the Hindi ones once the user approves them.
+- id: r039
+  folder: r039-poem-words
+  keyword: WORDS
+  caption: |-
+    Jo hum aaj bolte hain, wahi kal unki andar ki awaaz banta hai. 🤍
+
+    5 lines jo hum sab ne bachpan mein suni... aur unki jagah kya bolein:
+    ❌ "Chup ho jao!" → ✅ "Main hoon na, batao kya hua?"
+    ❌ "Haath mat lagao!" → ✅ "Aao, saath mein karte hain."
+    ❌ "Kitne shaitaan ho!" → ✅ "Kitni energy hai tum mein!"
+    ❌ "Sharma ji ka beta dekho..." → ✅ "Kal se aaj behtar ho tum."
+    ❌ "Ladke rote nahi!" → ✅ "Rona bhi theek hai, beta."
+
+    Aapke ghar mein kaunsi line sabse zyada bolti hai? Comment mein batao 💬
+    Send this to the parent who's trying to change their words. 🤍
+
+    📖 FREE Montessori activity e-book (2–3 saal ke bachchon ke liye, 7 din ki activities): abhi free download karo letmetry.co.in pe, link bio mein.
+
+    Kavita aur chitra AI ki madad se bane hain.
+  hashtags: "#LetMeTry #ParentingTips #GentleParenting #PositiveParenting #IndianParents #MomLife #ToddlerParenting #ParentingReels #Montessori #MontessoriAtHome #KidsMentalHealth"
+
+- id: r041
+  folder: r041-poem-tantrum
+  keyword: SHAANT
+  caption: |-
+    Dukaan ke beech, zameen pe, poora drama... aur sab log dekh rahe the. 😅
+
+    Tantrum ke waqt bachche ko ek aur oonchi awaaz nahi, ek shaant bada chahiye.
+    1. Pehle khud ek gehri saans lo, das tak gino.
+    2. Uske paas baith jao, uski aankhon ke level pe.
+    3. Limit wahi rakho ("Toffee nahi milegi"), par gussa samjho ("Tumhe bura laga, main yahin hoon").
+    4. Toofan guzarne do. Baad mein gale lagao.
+
+    Gussa uska bada hai, par dil abhi chhota hai. Pehle hum shaant hon, toh woh bhi shaant hota hai. 🤍
+
+    Aapka sabse yaadgaar "public tantrum" kahan hua tha? Comment mein batao 💬
+    Send this to the mom who had a shop meltdown this week. 🤍
+
+    📖 FREE Montessori activity e-book (2–3 saal ke bachchon ke liye, 7 din ki activities): abhi free download karo letmetry.co.in pe, link bio mein.
+
+    Kavita aur chitra AI ki madad se bane hain.
+  hashtags: "#LetMeTry #ToddlerTantrums #Tantrum #GentleParenting #CalmParenting #ParentingTips #IndianParents #MomLife #ToddlerLife #PositiveParenting #ParentingReels"
+
+- id: r040
+  folder: r040-poem-scientist
+  keyword: SCIENTIST
+  caption: |-
+    Aapka toddler shaitaan nahi... scientist hai! 🧪
+
+    🥄 Khaana phenkta hai? Woh gravity samajh raha hai (cause and effect).
+    🙅 Har baat pe "NAHI"? Woh apni pasand rakhna seekh raha hai.
+    📖 Ek hi kahani 100 baar? Har baar dimaag mein raasta pakka hota hai.
+    👅 Sab kuch muh mein? Woh haathon aur zubaan se duniya seekh raha hai.
+
+    Thoda sabr, thodi jagah... baaki sab uske haath. 🤍
+    ⚠️ Sikke, battery, button aur chhoti cheezein hamesha pahunch se door rakhein. Muh ke liye teether aur badi, safe cheezein dein.
+
+    Aapka chhota scientist aajkal kya "experiment" kar raha hai? Comment mein batao 😄
+    Send this to the dadi-nani who calls him shaitaan. 💛
+
+    📖 FREE Montessori activity e-book (2–3 saal ke bachchon ke liye, 7 din ki activities): abhi free download karo letmetry.co.in pe, link bio mein.
+
+    Kavita aur chitra AI ki madad se bane hain.
+  hashtags: "#LetMeTry #ToddlerBehaviour #ToddlerLife #Montessori #MontessoriAtHome #ParentingTips #IndianParents #MomLife #ChildDevelopment #GentleParenting #ParentingReels"
