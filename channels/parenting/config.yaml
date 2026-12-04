@@ -6,7 +6,7 @@ logo: "channels/parenting/templates/logo.png"
 website: "letmetry.co.in"
 timezone: "Asia/Kolkata"
 
-publish_times: ["19:30"]   # IST; one carousel a day (user, 27 Nov 2026)
+publish_times: ["15:00"]   # IST; one carousel a day (user, 27 Nov 2026); moved from 19:30 to 15:00 by the user on 4 Dec 2026 (followers most active 15-21)
 start_date: "2026-10-17"            # no posts before this day
 # Still-image posts held back as a backup while the moving carousels run (user, 2 Dec 2026): ids in this
 # range are skipped by the queue. Remove the line to post them again.
@@ -36,7 +36,7 @@ story: true               # also share each post's cover as a "New post" Story
 low_queue_days: 3          # open a GitHub issue when fewer days of ready posts remain
 
 reels:                     # one a day from reels/bank.yaml; .github/workflows/parenting-reel.yml starts 30 min early
-  publish_time: "09:00"    # IST; set by the user 1 Dec 2026 (was 10:00). A PC task also starts the job at ~08:35 (GitHub cron runs hours late)
+  publish_time: "18:30"    # IST; moved from 09:00 by the user on 4 Dec 2026 (followers most active 18-21). A PC task also starts the job at ~18:05 (GitHub cron runs late)
   story: true              # also share the same video to the Story
   share_to_feed: true      # also show it in the grid and feed
   cover_ms: 1000           # cover frame, once the hook text has faded in
@@ -46,7 +46,7 @@ reels:                     # one a day from reels/bank.yaml; .github/workflows/p
   days_from: "2026-12-04"
 
 reels_poem:                # poem reels from reels/bank_poem.yaml, every other day from 3 Dec 2026 (set by the user 3 Dec)
-  publish_time: "09:00"    # IST, same job as the daily reel; only one of the two lanes posts on a given day
+  publish_time: "18:30"    # IST, same job as the daily reel; only one of the two lanes posts on a given day (one reel a day)
   every_days: 2
   days_from: "2026-12-03"
   story: true

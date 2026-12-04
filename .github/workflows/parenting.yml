@@ -1,12 +1,12 @@
 # Let Me Try (parenting): posts the next ready post from channels/parenting/posts once a day (user, 27 Nov 2026).
 # Cron times are UTC (IST = UTC + 5:30). Jobs start ~30 min early (GitHub can start late);
 # run_posts.py waits for the exact publish time in channels/parenting/config.yaml.
-#   19:00 IST start -> 19:30 IST post
+#   14:30 IST start -> 15:00 IST post (moved from 19:30 by the user, 4 Dec 2026)
 name: Let Me Try - post
 
 on:
   schedule:
-    - cron: "30 13 * * *"
+    - cron: "0 9 * * *"
   workflow_dispatch:
     inputs:
       dry_run: { description: "Render only, don't post", default: true, type: boolean }
