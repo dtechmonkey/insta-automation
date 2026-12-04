@@ -1,0 +1,243 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- HERO ENTRY 01: Bunty, "the walk out of the fire" (slow-mo walk-in -> beat drop -> freeze frame + name card -> tag ask). 9:16, code only. END = 14 s.
+     Our own characters and art only. Real numbers from army/roster_live.json + followers/match.json. -->
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+  #wrap{position:relative;width:1080px;height:1920px;overflow:hidden}
+  canvas{position:absolute;inset:0;width:1080px;height:1920px}
+  .ui{position:absolute;pointer-events:none}
+  #tint{inset:0;mix-blend-mode:color;opacity:0}
+  #flash{inset:0;background:#FFF2DC;opacity:0}
+  .bar{left:0;right:0;height:170px;background:#000}
+  #bt{top:0} #bb{bottom:0}
+  .wm{right:40px;top:60px;font:900 26px/1 'Arial Black',Arial;color:#fff;opacity:.45}
+  #cap{left:30px;right:30px;top:1330px;text-align:center;font:400 100px/1.02 Impact;color:#fff;-webkit-text-stroke:10px #0E0A08;paint-order:stroke fill;text-shadow:0 9px 0 #0E0A08}
+  #cap span,#cta span{display:inline-block;margin:0 11px;transform-origin:50% 80%}
+  .g{color:#FFD86A} .r{color:#FF5A4A} .b{color:#7FD4FF}
+  /* freeze-frame name card */
+  #nc{left:0;top:1080px;width:1080px;height:600px;opacity:0}
+  #nc .s1{position:absolute;left:-60px;top:40px;width:1000px;height:250px;background:linear-gradient(90deg,#FFD21Ff2,#FFB000e6);transform:skewY(-6deg);box-shadow:0 12px 0 #0E0A08}
+  #nc .s2{position:absolute;left:-40px;top:300px;width:820px;height:96px;background:#D9261Cf0;transform:skewY(-6deg);box-shadow:0 8px 0 #0E0A08}
+  #nc .nm{position:absolute;left:70px;top:22px;font:400 250px/1 Impact;color:#0E0A08;letter-spacing:4px;transform:skewY(-6deg)}
+  #nc .tt{position:absolute;left:70px;top:312px;font:400 64px/1 Impact;color:#fff;letter-spacing:2px;transform:skewY(-6deg)}
+  #nc .st{position:absolute;left:70px;top:440px;display:flex;gap:18px;transform:skewY(-6deg)}
+  #nc .st span{background:#0B0D18e8;border:4px solid #FFD86A;border-radius:14px;padding:10px 18px;font:400 44px/1 Impact;color:#fff}
+  #nc .st em{font-style:normal;color:#FFD86A}
+  #lines{inset:0;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 42%,#ffffff00 0deg 3deg,#ffffff18 3deg 4deg)}
+  /* the one ask */
+  #cta{left:30px;right:30px;top:300px;text-align:center}
+  #cta .a{font:400 170px/1 Impact;color:#FFD86A;-webkit-text-stroke:12px #0E0A08;paint-order:stroke fill;text-shadow:0 12px 0 #0E0A08}
+  #cta .b2{margin-top:14px;font:400 70px/1.08 Impact;color:#fff;-webkit-text-stroke:8px #0E0A08;paint-order:stroke fill}
+</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="wrap">
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="lines" class="ui"></div>
+<div id="tint" class="ui"></div>
+<div id="nc" class="ui"><div class="s1"></div><div class="s2"></div><div class="nm">BUNTY</div><div class="tt">SHIELD CITY KA SENAPATI</div>
+  <div class="st"><span>SENA <em id="nsol">0</em></span><span>POWER <em id="npow">0</em></span></div></div>
+<div id="cap" class="ui"></div>
+<div id="cta" class="ui"><div class="a" id="ctaa">TAG KARO 👇</div><div class="b2" id="ctab">us dost ko jo<br>AISE entry leta hai</div></div>
+<div id="bt" class="ui bar"></div><div id="bb" class="ui bar"></div>
+<div class="ui wm">akhiri_jung</div>
+<div id="flash" class="ui"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { toon, buildRabbit } from '../ep1/rabbits.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { buildKingdom } from '../ep1/kingdom.js';
+import { OFFICERS, buildCat } from '../cats3d/cats.js';
+import { grownBunty, M, G } from '../day03/cast.js';
+const Q = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), eo = x => 1 - (1 - cl(x)) ** 3, eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2; };
+const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const lerp = (a, b, k) => a + (b - a) * k, L3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+const inr = n => Math.round(n).toLocaleString('en-IN');
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const roster = await (await fetch('../army/roster_live.json?' + Date.now())).json();
+const FOL = new Set((await (await fetch('../followers/match.json?' + Date.now())).json()).followers_who_commented);
+const POWV = { mech: 16, mw: 8, adv: 4, sword: 2, soldier: 1 };
+const P0 = Object.entries(roster).reduce((s, [k, v]) => s + v.length * POWV[k], 0);
+const P1 = P0 + Object.entries(roster).reduce((s, [k, v]) => s + v.filter(u => FOL.has(u)).length * POWV[k], 0);
+const SOL = Object.values(roster).reduce((s, v) => s + v.length, 0);
+$('nsol').textContent = inr(SOL); $('npow').textContent = inr(P1); window.NUM = { P0, P1, SOL };
+// ---------- renderer (Day 2/3 quality stack) ----------
+const q = +(Q.get('q') || 1), RW = Math.round(1080 * q), RH = Math.round(1920 * q);
+const r = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, preserveDrawingBuffer: true });
+r.setSize(RW, RH, false); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+const cam = new THREE.PerspectiveCamera(38, 1080 / 1920, .05, 3000);
+const composer = new EffectComposer(r); composer.setPixelRatio(1); composer.setSize(RW, RH);
+const S = new THREE.Scene();
+const rpass = new RenderPass(S, cam); composer.addPass(rpass);
+const bloom = new UnrealBloomPass(new THREE.Vector2(RW / 2, RH / 2), .45, .4, .9); composer.addPass(bloom);
+const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, time: { value: 0 }, warm: { value: 0 }, vig: { value: .42 }, grain: { value: .05 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float time, warm, vig, grain; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))+time*91.7)*43758.5453); }
+    void main(){ vec4 c=texture2D(tDiffuse,vUv); vec3 col=c.rgb;
+      col=(col-.5)*1.07+.5; col.r+=warm; col.b-=warm*.8; float l=dot(col,vec3(.299,.587,.114)); col=mix(vec3(l),col,.93);
+      float d=distance(vUv,vec2(.5,.5)); col*=1.0-vig*smoothstep(.32,.85,d); col+=(h(vUv*vec2(1080.,1920.))-.5)*grain;
+      gl_FragColor=vec4(col,1.0); }` });
+composer.addPass(grade); composer.addPass(new OutputPass());
+const addM = (c, o = 1, map = null) => new THREE.MeshBasicMaterial({ color: c, map, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const skyTex = (stops) => canvasTex(4, 512, (g) => { const gr = g.createLinearGradient(0, 0, 0, 512); stops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, 4, 512); });
+const loadFrames = (kind, n) => Promise.all([...Array(n).keys()].map(i => new Promise(res => { new THREE.TextureLoader().load(`../wildies/vfx/${kind}/f${String(i + 1).padStart(4, '0')}.png`, t => { t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, () => res(null)); })));
+const FIRE = await loadFrames('fire', 96);
+function sprite(frames, size, add) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: frames[0], transparent: true, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, fog: false }));
+  m.center.set(.5, .04); m.scale.set(size * .667, size, 1); m.userData.at = (t, ph = 0) => { const n = frames.length, f = ((Math.floor(t * 24 + ph * 24) % n) + n) % n; m.material.map = frames[f]; }; return m; }
+const glowTex = canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, '#fff'); gr.addColorStop(.3, 'rgba(255,255,255,.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+const fogTex = canvasTex(256, 256, (g, w, h) => { for (let i = 0; i < 22; i++) { const rr = 30 + rnd(i + 2) * 50, x = 50 + rnd(i) * 156, y = 60 + rnd(i + 1) * 140;
+  const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, 'rgba(200,210,240,.45)'); gr.addColorStop(1, 'rgba(200,210,240,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); } });
+function camK(t, keys) { let i = 0; while (i < keys.length - 1 && keys[i + 1][0] <= t) i++;
+  const a = keys[i], b = keys[i + 1] || a, k = b === a ? 0 : eio((t - a[0]) / (b[0] - a[0])); cam.position.set(...L3(a[1], b[1], k)); cam.lookAt(...L3(a[2], b[2], k)); }
+const rig = o => o.userData.rig;
+const shadowKey = (l, size, ext) => { l.castShadow = true; l.shadow.mapSize.set(size, size); l.shadow.bias = -.0005; l.shadow.normalBias = .3; const c = l.shadow.camera; if (c.isOrthographicCamera) { c.left = c.bottom = -ext; c.right = c.top = ext; c.near = 1; c.far = ext * 6; } };
+const _p = new THREE.Vector3(), _q = new THREE.Vector3();
+// =================== NIGHT: the shield city gate ===================
+S.fog = new THREE.Fog('#1A1E36', 40, 420);
+S.background = skyTex([[0, '#05061A'], [.4, '#141A3A'], [.75, '#2A2A58'], [1, '#4A3A6A']]);
+const hemi = new THREE.HemisphereLight('#7A88C8', '#1A1424', .75); S.add(hemi);
+const moon = new THREE.DirectionalLight('#AFC0FF', 1.1); moon.position.set(-40, 60, 120); S.add(moon); shadowKey(moon, 2048, 40); moon.target.position.set(0, 0, 84); S.add(moon.target);
+{ const g = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), toon('#28331F')); g.rotation.x = -Math.PI / 2; g.position.y = 0; g.receiveShadow = true; S.add(g); }
+// path to the gate
+{ const p = new THREE.Mesh(new THREE.PlaneGeometry(7, 60), toon('#4A4034')); p.rotation.x = -Math.PI / 2; p.position.set(0, .02, 110); p.receiveShadow = true; S.add(p); }
+// stars + moon disc
+{ const n = 500, g = new THREE.BufferGeometry(), pos = [];
+  for (let i = 0; i < n; i++) { const a = rnd(i) * 6.283, e = .15 + rnd(i + 3) * 1.2, d = 1500; pos.push(Math.cos(a) * Math.cos(e) * d, Math.sin(e) * d, Math.sin(a) * Math.cos(e) * d); }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); S.add(new THREE.Points(g, new THREE.PointsMaterial({ color: '#DDE4FF', size: 2.2, sizeAttenuation: false, fog: false })));
+  const md = new THREE.Mesh(new THREE.CircleGeometry(40, 48), new THREE.MeshBasicMaterial({ color: '#F4F0DC', fog: false })); md.position.set(-300, 420, 1400); md.lookAt(0, 0, 0); S.add(md);
+  const mg = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: '#8090D0', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); mg.scale.set(260, 260, 1); mg.position.copy(md.position); S.add(mg); }
+const K = buildKingdom(); K.group.scale.setScalar(3); S.add(K.group);
+{ K.group.updateMatrixWorld(true); const bb = new THREE.Box3(); K.group.children.forEach((c, i) => { if (!i) return; bb.setFromObject(c); if (!bb.isEmpty() && bb.max.z > 66 && Math.abs((bb.min.x + bb.max.x) / 2) < 60) c.visible = false; }); }
+const hexTex = canvasTex(1024, 512, (g) => { g.strokeStyle = '#9FF0FF'; g.lineWidth = 3; const R = 22;
+  for (let y = 0; y < 512 + R; y += R * 1.5) for (let x = 0; x < 1024 + R; x += R * 1.732) { const ox = (Math.round(y / (R * 1.5)) % 2) * R * .866; g.beginPath(); for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283 + .5236; g.lineTo(x + ox + Math.cos(a) * R, y + Math.sin(a) * R); } g.closePath(); g.stroke(); } });
+hexTex.wrapS = hexTex.wrapT = THREE.RepeatWrapping; hexTex.repeat.set(6, 3);
+const dome = new THREE.Mesh(new THREE.SphereGeometry(140, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ map: hexTex, color: '#6FE0FF', transparent: true, opacity: .3, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false }));
+S.add(dome);
+// the wall with a gate (outside face at z = 82)
+const stoneTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#7E7466'; g.fillRect(0, 0, w, h); g.strokeStyle = '#4E463C'; g.lineWidth = 4;
+  for (let y = 0; y < h; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); for (let x = (y / 32 % 2) * 32; x < w; x += 64) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 32); g.stroke(); } }
+  for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(${rnd(i) > .5 ? 255 : 0},${rnd(i) > .5 ? 255 : 0},${rnd(i) > .5 ? 255 : 0},.05)`; g.fillRect(rnd(i + 1) * w, rnd(i + 2) * h, 4, 4); } });
+stoneTex.wrapS = stoneTex.wrapT = THREE.RepeatWrapping;
+const stone = (w, h) => { const t = stoneTex.clone(); t.needsUpdate = true; t.repeat.set(w / 4, h / 4); return toon('#ffffff', { map: t }); };
+for (const s of [-1, 1]) { M(new THREE.BoxGeometry(22, 10, 4), stone(22, 10), S, { pos: [s * 15, 5, 80], ol: .03 });
+  for (let i = 0; i < 6; i++) M(new THREE.BoxGeometry(1.4, 1.5, 4.2), stone(1.4, 1.5), S, { pos: [s * (5.4 + i * 3.4), 10.75, 80], ol: .02 });
+  M(new THREE.BoxGeometry(5, 14, 5), stone(5, 14), S, { pos: [s * 6.5, 7, 80.5], ol: .03 });   // gate towers
+  for (let i = 0; i < 2; i++) M(new THREE.BoxGeometry(1.4, 1.5, 1.4), stone(1.4, 1.5), S, { pos: [s * 6.5 + (i ? 1.6 : -1.6), 14.75, 82.4], ol: .02 }); }
+M(new THREE.BoxGeometry(8, 3, 4), stone(8, 3), S, { pos: [0, 10.5, 80], ol: .03 });   // lintel; Bunty stands on it
+M(new THREE.BoxGeometry(8, .4, 4.6), toon('#5E564A'), S, { pos: [0, 12.2, 80], ol: .02 });
+// doors (hinged at x = +-4, open inward to -z)
+const plankTex = canvasTex(128, 256, (g, w, h) => { g.fillStyle = '#6A4426'; g.fillRect(0, 0, w, h); g.strokeStyle = '#3A2210'; g.lineWidth = 4; for (let x = 0; x < w; x += 21) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+  g.fillStyle = '#2A2A30'; g.fillRect(0, 40, w, 14); g.fillRect(0, h - 60, w, 14); });
+const DOORS = [-1, 1].map(s => { const hinge = G(S, [s * 4, 0, 81.6]); M(new THREE.BoxGeometry(4, 9, .5), toon('#ffffff', { map: plankTex }), hinge, { pos: [-s * 2, 4.5, 0], ol: .02 }); hinge.userData.s = s; return hinge; });
+const inner = new THREE.PointLight('#FFB070', 0, 26, 1.4); inner.position.set(0, 4, 74); S.add(inner);   // warm light from inside when the gate opens
+// torches on the towers
+const TOR = [-1, 1].map((s, i) => { M(new THREE.CylinderGeometry(.14, .1, 1.6, 8), toon('#2A1A12'), S, { pos: [s * 4.6, 6.4, 83.3], ol: .01 });
+  const f = sprite(FIRE, 1.6, true); f.position.set(s * 4.6, 7.1, 83.3); S.add(f);
+  const pl = new THREE.PointLight('#FFA050', 9, 20, 1.5); pl.position.set(s * 4.6, 7.8, 84.3); S.add(pl); if (!i) shadowKey(pl, 1024, 0); return { f, pl, i }; });
+// low fog sprites the messenger runs out of
+const FOGS = [...Array(10).keys()].map(i => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: fogTex, transparent: true, depthWrite: false, opacity: .38, fog: false })); m.center.set(.5, .2); const s = 10 + rnd(i) * 8; m.scale.set(s, s * .35, 1);
+  m.position.set(-40 + rnd(i + 3) * 25, 0, 92 + rnd(i + 5) * 26); S.add(m); return m; });
+
+// guards inside the gate
+const GUARDS = [-1, 1].map(s => { const o = buildRabbit({ kind: 't2' }); o.position.set(s * 2.2, 0, 77.5); o.scale.setScalar(1.35); o.rotation.y = 0; S.add(o); return o; });
+
+// Bunty on the lintel, facing out (+z)
+const GB = grownBunty(); GB.position.set(1.2, 12.4, 81.2); GB.scale.setScalar(1.3); S.add(GB);
+const WS = G(rig(GB).R.hand); M(new THREE.BoxGeometry(.14, 1.1, .08), toon('#A8763E'), WS, { pos: [0, .62, 0], ol: .012 }); M(new THREE.BoxGeometry(.46, .1, .14), toon('#7A5030'), WS, { pos: [0, .1, 0], ol: .01 });
+
+// ================= HERO ENTRY =================
+const END = 14.0, TD = 7.0;                       // TD = the beat drop
+const TF0 = 7.15, TF1 = 10.2;                     // freeze frame (scene time held at TF0)
+const SH = [[0, 'gate'], [3.0, 'walk'], [TD, 'drop'], [TF0, 'freeze'], [TF1, 'orbit']];
+const shotAt = t => { let s = SH[0]; for (const x of SH) if (t >= x[0]) s = x; return s; };
+// fire behind him inside the gate, embers, the shockwave ring
+const BFIRE = [...Array(6).keys()].map(i => { const f = sprite(FIRE, 5 + rnd(i) * 3, true); f.position.set(-5 + i * 2 + rnd(i + 2), 0, 73 + rnd(i + 5) * 2); S.add(f); return f; });
+const BLIGHT = new THREE.PointLight('#FF8A40', 0, 30, 1.2); BLIGHT.position.set(0, 3, 75); S.add(BLIGHT);
+const NE = 160, eg = new THREE.BufferGeometry(), epos = new Float32Array(NE * 3); eg.setAttribute('position', new THREE.BufferAttribute(epos, 3));
+const EMB = new THREE.Points(eg, new THREE.PointsMaterial({ color: '#FFB060', size: 4, sizeAttenuation: false, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); S.add(EMB);
+const RING = new THREE.Mesh(new THREE.RingGeometry(.8, 1.0, 64), addM('#FFD86A', 0)); RING.rotation.x = -Math.PI / 2; RING.position.y = .06; S.add(RING);
+const AURA = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: '#FFC860', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); S.add(AURA);
+GUARDS.forEach(o => o.scale.setScalar(1.2));
+
+const BR = rig(GB); GB.position.set(0, 0, 78); GB.scale.setScalar(1.45);
+const bz = st => lerp(77.6, 85.2, eio(cl((st - 1.6) / 5.4)));     // walk path (z) in scene time
+
+function scene(st, t) {          // st = scene time (held during the freeze), t = video time
+  K.update && K.update(st); dome.material.opacity = .22 + .06 * Math.sin(st * 2);
+  TOR.forEach(({ f, pl, i }) => { const fl = .85 + .15 * Math.sin(st * 17 + i) + .08 * rnd(Math.floor(st * 24) + i); f.userData.at(st, i * .3); f.scale.set(1.07 * fl, 1.6 * fl, 1); pl.intensity = 9 * fl; });
+  FOGS.forEach((m, i) => { m.position.x = -40 + rnd(i + 3) * 25 + st * (.1 + rnd(i) * .1); });
+  // the gates burst open from frame 0
+  const open = .3 + .68 * eo(cl(st / 1.0)); DOORS.forEach(h => h.rotation.y = h.userData.s * -open); inner.intensity = 40 * open;
+  BFIRE.forEach((f, i) => { f.userData.at(st, i * .37); f.visible = true; }); BLIGHT.intensity = 60 * open * (.85 + .15 * Math.sin(st * 13));
+  // Bunty: stands in the doorway, then the slow-motion walk out (legs at slow-mo speed), sword up on the drop
+  const z = bz(st), walking = st > 1.6 && st < 7.0, ph = st * 3.4;
+  const up = eo(cl((st - TD + .12) / .18));
+  GB.position.set(0, walking ? .05 * Math.abs(Math.sin(ph)) : 0, z); GB.rotation.y = 0;
+  BR.weapon && (BR.weapon.visible = true); WS.visible = false;
+  const PU = ['sx','sz','el','wx','wz'].map((k, i) => +(Q.get(k) ?? [-1.45, .3, 0, 1.57, -.12][i]));
+  GB.userData.apply({ rSx: lerp(-.35, PU[0], up), rSz: lerp(.25, PU[1], up), rEl: lerp(-.25, PU[2], up), rWx: lerp(1.0, PU[3], up), rWz: lerp(-.5, PU[4], up), lSx: -.25, lSz: -.25, lEl: -.3, brow: -.9, hX: lerp(.12, -.08, up), ears: lerp(.1, -.35, up),
+    mouth: .1 + .5 * up, smile: 0, lookY: .1, crouch: up > .5 ? .15 : 0, fwd: walking ? .06 : 0, shake: 0 }, st);
+  if (walking) BR.legs.forEach((l, i) => { l.rotation.x = (i ? 1 : -1) * .55 * Math.sin(ph); });
+  // the guards kneel as he passes
+  GUARDS.forEach((o, i) => { const s = i ? 1 : -1, kn = eio(cl((st - 3.2 - i * .25) / .6)); o.position.set(s * 4.3, 0, 86.5); o.rotation.y = -s * Math.PI / 2 * .8;
+    o.userData.apply({ crouch: 1.2 * kn, fwd: .45 * kn, rSx: -1.2 + .6 * kn, rEl: -.4, lSx: -1.1, lEl: -.4, brow: .6, hX: .35 * kn }, st + i); });
+  // embers rising
+  for (let i = 0; i < NE; i++) { const sp = .6 + rnd(i) * 1.4, y = ((st * sp + rnd(i + 7) * 9) % 9); epos[i * 3] = -6 + rnd(i + 1) * 12 + .4 * Math.sin(st + i); epos[i * 3 + 1] = y; epos[i * 3 + 2] = 74 + rnd(i + 2) * 14; }
+  eg.attributes.position.needsUpdate = true;
+  // the drop: shockwave ring + golden aura
+  const rk = cl((st - TD) / .9); RING.position.set(0, .06, z); RING.scale.setScalar(.5 + 9 * eo(rk)); RING.material.opacity = st >= TD ? .9 * (1 - rk) : 0;
+  BR.head.updateWorldMatrix(true, false); _p.setFromMatrixPosition(BR.head.matrixWorld);
+  AURA.position.set(0, _p.y - .6, z - .3); AURA.scale.setScalar(5.5 + .4 * Math.sin(st * 6)); AURA.material.opacity = st >= TD ? .35 + .1 * Math.sin(st * 9) : 0;
+  return z;
+}
+
+window.setT = t => {
+  const [t0, shot] = shotAt(t);
+  const st = shot === 'freeze' ? TF0 : (shot === 'orbit' ? TF0 + (t - TF1) : t);
+  const z = scene(st, t);
+  const hy = _p.y;                                 // head height (from scene)
+  cam.fov = 45;
+  if (shot === 'gate') { const k = eio(t / 3.0); cam.position.set(lerp(.6, 0, k), lerp(1.0, 1.5, k), lerp(97, 92.5, k)); cam.lookAt(0, lerp(4.2, 3.4, k), 79); cam.fov = 50; }
+  else if (shot === 'walk') { const k = (t - 3.0) / (TD - 3.0); cam.position.set(lerp(2.2, 1.0, k), lerp(1.0, .8, k), z + lerp(12.5, 9.0, k)); cam.lookAt(0, lerp(2.2, 2.0, k), z); cam.fov = 46; }
+  else if (shot === 'drop') { const k = eo((t - TD) / (TF0 - TD)); cam.position.set(lerp(1.0, 2.0, k), lerp(.8, .5, k), z + lerp(9.0, 7.4, k)); cam.lookAt(0, 2.4, z); cam.fov = 52; }
+  else if (shot === 'freeze') { const k = (t - TF0) / (TF1 - TF0); cam.position.set(2.0 - .3 * k, .5 + .1 * k, z + 7.4 - .8 * k); cam.lookAt(0, 2.4 + .1 * k, z); cam.fov = 52 - 4 * k; }
+  else { const k = eio((t - TF1) / (END - TF1)), a = lerp(.45, -.55, k), r = lerp(8.0, 9.5, k); cam.position.set(Math.sin(a) * r, lerp(.7, 1.8, k), z + Math.cos(a) * r); cam.lookAt(0, 2.3, z); cam.fov = 48; }
+  cam.updateProjectionMatrix();
+
+  const frz = shot === 'freeze';
+  bloom.strength = frz ? .7 : (t >= TD ? .6 : .45); grade.uniforms.warm.value = frz ? .05 : (t < TD ? .02 : .03); grade.uniforms.time.value = frz ? TF0 : t;
+  grade.uniforms.vig.value = frz ? .6 : .42;
+  composer.render();
+  // letterbox while it is slow-motion, opens on the drop (loops back closed at the end)
+  const lb = t < TD ? 1 : (t > END - .5 ? eio((t - END + .5) / .5) : 1 - eo((t - TD) / .25));
+  $('bt').style.transform = `translateY(${-170 * (1 - lb)}px)`; $('bb').style.transform = `translateY(${170 * (1 - lb)}px)`;
+  $('flash').style.opacity = cl(1 - Math.abs(t - TD) / .1) * .85 + cl(1 - Math.abs(t - TF0) / .06) * .5 + cl((t - END + .25) / .25) * .9 + cl(1 - t / .15) * .25;
+  $('tint').style.background = 'linear-gradient(160deg,#FFB000,#C81E1E)'; $('tint').style.opacity = frz ? .32 : 0;
+  $('lines').style.opacity = frz ? .8 : (shot === 'drop' ? .5 : 0); $('lines').style.transform = `rotate(${t * 8}deg) scale(1.6)`;
+  // name card slams in on the freeze
+  const nc = $('nc'); nc.style.opacity = frz ? 1 : 0;
+  if (frz) { const k = back((t - TF0 - .05) / .3); nc.style.transform = `translateX(${lerp(-1100, 0, eo((t - TF0) / .22))}px) scale(${.9 + .1 * k})`;
+    nc.querySelector('.st').style.opacity = cl((t - TF0 - .5) / .1); }
+  // captions: one line before the drop, one ask after the freeze
+  const cap = $('cap'); cap.innerHTML = '';
+  if (t >= 1.2 && t < TD - .1) words(cap, CAP1, 1.2, t, .2);
+  const ca = t >= TF1 + .3; $('cta').style.display = ca ? 'block' : 'none';
+  if (ca) { pop($('ctaa'), TF1 + .3, t); pop($('ctab'), TF1 + .7, t); $('ctaa').style.transform += ` rotate(${-3 + 1.5 * Math.sin(t * 6)}deg)`; }
+};
+function pop(el, t0, t) { el.style.opacity = cl((t - t0) / .08); el.style.transform = `scale(${.4 + .6 * back((t - t0) / .25)})`; }
+function words(el, list, t0, t, step = .18) { el.innerHTML = list.map(([w, c], i) => { const k = back((t - t0 - i * step) / .22); return `<span class="${c || ''}" style="opacity:${cl((t - t0 - i * step) / .08)};transform:scale(${.4 + .6 * k})">${w}</span>`; }).join(' '); }
+const W = s => s.split(' ').map(w => { const m = w.match(/^(.*?)(\[(g|r|b)\])?([^\w\]]*)$/u); return [m[1] + (m[4] || ''), m[3]]; });
+const CAP1 = W('JAB SENAPATI[g] AATA HAI...');
+window.END = END; window.DBG = { GB, THREE, K, S, cam, DOORS, BR };
+setT(0); window.ready = true;
+</script></body></html>
