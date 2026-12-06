@@ -923,6 +923,16 @@
       "media_id": "18662515051003928",
       "posted_at": "2026-12-05T13:00:49.140523+00:00",
       "story_id": "18004929147042283"
+    },
+    {
+      "id": "r046",
+      "date": "2026-12-06",
+      "slot": "manual",
+      "keyword": "PAPA",
+      "media_id": null,
+      "story_id": "by-hand",
+      "note": "posted by hand by the user on 6 Dec (Instagram token expired, error 190)",
+      "posted_at": "2026-12-06T04:30:00+00:00"
     }
   ],
   "low_reels_warned": "2026-12-05",
