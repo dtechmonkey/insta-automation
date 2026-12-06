@@ -36,24 +36,24 @@ story: true               # also share each post's cover as a "New post" Story
 low_queue_days: 3          # open a GitHub issue when fewer days of ready posts remain
 
 reels:                     # one a day from reels/bank.yaml; .github/workflows/parenting-reel.yml starts 30 min early
-  publish_time: "18:30"    # IST; moved from 09:00 by the user on 4 Dec 2026 (followers most active 18-21). A PC task also starts the job at ~18:05 (GitHub cron runs late)
+  publish_time: "18:00"    # IST; 9 Dec 2026 ONLY (user, 6 Dec): r047 Papa-Beta posts Wed 9 Dec at 18:00; a PC task starts the job at 17:40 that day. Put back to "18:30" after it posts. Normally 18:30 (user, 4 Dec)
   story: true              # also share the same video to the Story
   share_to_feed: true      # also show it in the grid and feed
   cover_ms: 1000           # cover frame, once the hook text has faded in
   low_bank_days: 3         # open a GitHub issue when fewer ready Reels remain
   skip_dates: []           # IST dates with no auto Reel (the owner posts by hand)
   every_days: 2            # from 4 Dec 2026 this lane posts on alternate days; poem reels take the other days (user, 3 Dec)
-  days_from: "2026-12-06"   # shifted a day by the user on 6 Dec 2026: r046 Let Papa Try posts 6 Dec in place of the poem reel (was 2026-12-05)
+  days_from: "2026-12-09"   # user, 6 Dec 2026: r047 Papa-Beta posts Wed 9 Dec 18:00 (was 2026-12-06; r046 posted 6 Dec, bank had nothing else)
 
 reels_poem:                # poem reels from reels/bank_poem.yaml, every other day from 3 Dec 2026 (set by the user 3 Dec)
   publish_time: "18:30"    # IST, same job as the daily reel; only one of the two lanes posts on a given day (one reel a day)
   every_days: 2
-  days_from: "2026-12-07"   # shifted a day by the user on 6 Dec 2026 (Let Papa Try took 6 Dec): r041 posts 7 Dec, r040 9 Dec
+  days_from: "2026-12-07"   # shifted a day by the user on 6 Dec 2026 (Let Papa Try took 6 Dec): r041 posts 7 Dec; 9 Dec is skipped for r047, so r040 posts 11 Dec
   story: true
   share_to_feed: true
   cover_ms: 1000
   low_bank_days: 2
-  skip_dates: []
+  skip_dates: ["2026-12-09"]   # r047 Papa-Beta takes 9 Dec (user, 6 Dec)
 
 brand:
   cream: "#FBF6EE"
