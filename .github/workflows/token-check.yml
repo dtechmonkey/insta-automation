@@ -27,4 +27,5 @@ jobs:
           print("saved IG_USER_ID works:", get(u, fields="id,username"))
           print("pages and their IG accounts:", get("me/accounts", fields="name,instagram_business_account{id,username}"))
           print("permissions:", [p["permission"] for p in get("me/permissions").get("data", []) if p.get("status") == "granted"])
+          print("latest posts:", [(m.get("timestamp"), m.get("permalink")) for m in get(u + "/media", fields="permalink,timestamp", limit=3).get("data", [])])
           EOF
