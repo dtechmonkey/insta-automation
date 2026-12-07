@@ -1,0 +1,21 @@
+﻿# Let Me Try: per-reel insights (views, reach, watch time, saves, shares, follows) as a CSV artifact. Manual only.
+name: Let Me Try - reel insights
+
+on:
+  workflow_dispatch:
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch insights
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_PARENTING }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID_PARENTING }}
+        run: python3 tools/reel_insights.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-insights
+          path: reel_insights.csv
+          retention-days: 3
