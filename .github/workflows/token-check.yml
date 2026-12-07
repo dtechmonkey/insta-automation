@@ -1,0 +1,30 @@
+﻿# Manual check of the Let Me Try token: prints the username and the IG user ids it can see, never the token.
+name: Let Me Try - token check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check token
+        env:
+          T: ${{ secrets.IG_ACCESS_TOKEN_PARENTING }}
+          U: ${{ secrets.IG_USER_ID_PARENTING }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request, urllib.parse
+          t = os.environ["T"].strip(); u = os.environ["U"].strip()
+          base = "https://graph.facebook.com/v23.0/" if t.startswith("EAA") else "https://graph.instagram.com/v23.0/"
+          print("token type:", "EAA (system user / Facebook)" if t.startswith("EAA") else "Instagram login")
+          def get(path, **p):
+              p["access_token"] = t
+              try:
+                  return json.load(urllib.request.urlopen(base + path + "?" + urllib.parse.urlencode(p), timeout=30))
+              except urllib.error.HTTPError as e:
+                  return {"error": json.load(e).get("error", {}).get("message")}
+          print("saved IG_USER_ID works:", get(u, fields="id,username"))
+          print("pages and their IG accounts:", get("me/accounts", fields="name,instagram_business_account{id,username}"))
+          print("permissions:", [p["permission"] for p in get("me/permissions").get("data", []) if p.get("status") == "granted"])
+          EOF
