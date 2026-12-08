@@ -13,6 +13,7 @@ Shared prompt parts are in style.yaml. A slide may borrow another post's picture
 """
 import base64
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -229,8 +230,92 @@ def encode(frames, out):
     enc.wait()
 
 
+def cover_video(folder, post, spec):
+    """The Gemini cover video for slide 1 (user, 7 Dec 2026), or None. `video:` in the cover slide names it;
+    otherwise the file covers_video/queue.yaml marks as done for this post (redos are gv2, gv3...)."""
+    if spec.get("video") is False:
+        return None
+    if spec.get("video"):
+        return HERE / spec["video"]
+    pid = post.get("export_id", post["id"])
+    q = HERE / "covers_video" / "queue.yaml"
+    if not q.exists():
+        return None
+    for job in yaml.safe_load(open(q, encoding="utf-8"))["jobs"]:
+        if job["id"] in (pid, post["id"]) and str(job.get("status", "")).startswith("done"):
+            m = re.search(r"\((p\w+_cover_gv\d+\.mp4)", job["status"])
+            if m and (HERE / "covers_video" / m.group(1)).exists():
+                return HERE / "covers_video" / m.group(1)
+    return None
+
+
+def build_video_cover(folder, post, cfg, n, video, spec):
+    """Slide 1 from the Gemini video: each frame is fitted onto the still once (same fit for all frames), placed
+    under the cover text like the still would be, and the end crossfades into the start so it loops."""
+    still = load(folder, "s1_base")
+    cap = cv2.VideoCapture(str(video))
+    vfps, count = cap.get(cv2.CAP_PROP_FPS) or 24, int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    read = lambda c: cv2.resize(c.read()[1], still.shape[1::-1], interpolation=cv2.INTER_AREA)
+    first = read(cap)
+    z = zoom_fit(first, still)
+    warp = z[2] if z and z[0] > 0.6 else None  # Gemini can crop or zoom the picture a little
+    fitv = (lambda f: cv2.warpAffine(f, warp, still.shape[1::-1], flags=cv2.INTER_CUBIC,
+                                     borderMode=cv2.BORDER_REPLICATE)) if warp is not None else (lambda f: f)
+    colour, alpha = text_layer(folder, post, n, cfg)
+    content = spec.get("content") or content_box([still, fitv(first)])
+    fit = placement(content, top=text_bottom(alpha) + 45)
+    bg = paper(still, plain=spec.get("plain_paper", False)).astype(np.float32)
+    inside = cv2.warpAffine(np.ones(still.shape[:2], np.float32), fit, (W, H), borderMode=cv2.BORDER_CONSTANT)
+    inside = cv2.erode(inside, np.ones((61, 61), np.uint8))
+    x0, y0, x1, y1 = (np.array(content, np.float32).reshape(2, 2) @ fit[:, :2].T + fit[:, 2]).ravel()
+    box = np.zeros((H, W), np.float32)
+    cv2.rectangle(box, (int(x0) - 20, int(y0) - 20), (int(x1) + 20, int(y1) + 20), 1, -1)
+    inside = cv2.GaussianBlur(np.minimum(inside, box), (0, 0), 24)[..., None]
+    xf = float(spec.get("video_xfade", 1.0))
+    loop = min(float(spec.get("video_loop", 9.0)), count / vfps - xf)
+    # frames 0..loop+xf of the video are used; the last xf seconds fade over the first xf seconds
+    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+    tail = cv2.VideoCapture(str(video))
+    tail.set(cv2.CAP_PROP_POS_FRAMES, int(round(loop * vfps)))
+
+    def stream(c):
+        idx, cur = -1, None
+        def at(t):
+            nonlocal idx, cur
+            want = min(int(t * vfps), count - 1)
+            while idx < want:
+                ok, f = c.read()
+                if not ok:
+                    break
+                cur, idx = f, idx + 1
+            return cv2.resize(cur, still.shape[1::-1], interpolation=cv2.INTER_AREA)
+        return at
+
+    main_at, tail_at = stream(cap), stream(tail)
+
+    def frames():
+        for f in range(int(loop * FPS)):
+            t = f / FPS
+            img = fitv(main_at(t)).astype(np.float32)
+            if t < xf:
+                a = smooth(t / xf)
+                img = fitv(tail_at(t)).astype(np.float32) * (1 - a) + img * a
+            placed = cv2.warpAffine(img, fit, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT)
+            frame = placed * inside + bg * (1 - inside)
+            yield frame * (1 - alpha) + colour * alpha
+
+    (folder / "slides").mkdir(exist_ok=True)
+    out = folder / "slides" / f"{n:02d}.mp4"
+    encode(frames(), out)
+    print(f"{post['id']} {out.name} written from {video.name} ({loop:.1f} s loop)")
+
+
 def build(folder, post, cfg, n):
     spec = post["slides"][n - 1]
+    if n == 1 and spec.get("kind") == "cover":
+        video = cover_video(folder, post, spec)
+        if video:
+            return build_video_cover(folder, post, cfg, n, video, spec)
     src = HERE / spec["images_from"] if spec.get("images_from") else folder
     k = spec.get("images_slide", n)  # which slide's pictures, when borrowing another post's
     still = load(src, f"s{k}_{spec.get('base', 'base')}")
