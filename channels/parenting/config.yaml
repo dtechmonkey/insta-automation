@@ -55,6 +55,15 @@ reels_poem:                # poem reels from reels/bank_poem.yaml, every other d
   low_bank_days: 2
   skip_dates: ["2026-12-09", "2026-12-13"]   # r047 Papa-Beta takes 9 Dec (user, 6 Dec); pp14 takes 13 Dec (one reel a day), so r051 posts 15 Dec, r052 17 Dec, r053 19 Dec
 
+reels_special:              # one-off reels at their own time from reels/bank_special.yaml (r048 Tent ya Phone, Sat 12 Dec 2026 10:45 IST, set by the user 10 Dec)
+  publish_time: "10:45"    # the 10:00 IST scheduled run waits for this; the 18:00 daily reel still posts the same day
+  every_days: 7            # counted from days_from, so nothing posts on the days before it
+  days_from: "2026-12-12"
+  story: true
+  share_to_feed: true
+  cover_ms: 1000
+  low_bank_days: 0         # no "bank low" issue: this lane is empty most of the time
+
 brand:
   cream: "#FBF6EE"
   ink: "#3D3A35"          # body text

@@ -54,6 +54,16 @@ jobs:
           python run_posts.py --channel parenting --reel --lang poem
           ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
 
+      - name: Publish one-off reel (reels_special in config.yaml, own time)
+        if: ${{ !cancelled() }}
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID_PARENTING }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_PARENTING }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          python run_posts.py --channel parenting --reel --lang special
+          ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+
       - name: Commit history
         if: ${{ !cancelled() }}
         run: |
