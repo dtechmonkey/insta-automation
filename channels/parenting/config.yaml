@@ -42,7 +42,7 @@ reels:                     # one a day from reels/bank.yaml; .github/workflows/p
   cover_ms: 1000           # cover frame, once the hook text has faded in
   low_bank_days: 3         # open a GitHub issue when fewer ready Reels remain
   skip_dates: ["2026-12-07", "2026-12-11", "2026-12-15", "2026-12-17", "2026-12-19"]   # IST dates with no auto Reel: these belong to the poem lane (r041 7 Dec, r040 11 Dec, r051 15, r052 17, r053 19 Dec)
-  every_days: 1            # daily from 8 Dec 2026 (user, 7 Dec): Mishti and Mumma reels fill the days between; bank order pp07 8 Dec, r047 9 Dec, pp12 10 Dec, pp06 12 Dec, pp14 13 Dec
+  every_days: 1            # daily from 8 Dec 2026 (user, 7 Dec): Mishti and Mumma reels fill the days between; bank order pp07 8 Dec, r047 9 Dec, pp12 10 Dec, pp06 12 Dec, pp14 13 Dec, pp18 14 Dec
   days_from: "2026-12-08"
 
 reels_poem:                # poem reels from reels/bank_poem.yaml, every other day from 3 Dec 2026 (set by the user 3 Dec)
