@@ -435,6 +435,9 @@ def publish_next_reel(channel_dir, cfg, args):
     if local_date in [str(d) for d in rc.get("skip_dates", [])]:  # days the owner posts by hand
         print(f"{local_date} is in reels.skip_dates (posting by hand); nothing to do.")
         return
+    if now.weekday() in rc.get("skip_weekdays", []):  # 5 = Saturday, 6 = Sunday
+        print(f"{local_date} is a {now:%A}; this lane does not post on {now:%A}s (skip_weekdays). Nothing to do.")
+        return
     every = rc.get("every_days", 1)  # 2 = alternate days, counted from `days_from` (a posting day)
     start = datetime.strptime(str(rc.get("days_from", local_date)), "%Y-%m-%d").date()
     if (now.date() - start).days % every:

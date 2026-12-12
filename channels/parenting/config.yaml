@@ -41,8 +41,9 @@ reels:                     # one a day from reels/bank.yaml; .github/workflows/p
   share_to_feed: true      # also show it in the grid and feed
   cover_ms: 1000           # cover frame, once the hook text has faded in
   low_bank_days: 3         # open a GitHub issue when fewer ready Reels remain
-  skip_dates: ["2026-12-07", "2026-12-11", "2026-12-15", "2026-12-17", "2026-12-19"]   # IST dates with no auto Reel: these belong to the poem lane (r041 7 Dec, r040 11 Dec, r051 15, r052 17, r053 19 Dec)
-  every_days: 1            # daily from 8 Dec 2026 (user, 7 Dec): Mishti and Mumma reels fill the days between; bank order pp07 8 Dec, r047 9 Dec, pp12 10 Dec, pp06 12 Dec, pp14 13 Dec, pp18 14 Dec
+  skip_dates: ["2026-12-07", "2026-12-11", "2026-12-15", "2026-12-17", "2026-12-21"]   # IST dates with no auto Reel: these belong to the poem lane (r041 7 Dec, r040 11 Dec, r051 15, r052 17, r053 21 Dec)
+  skip_weekdays: [5, 6]    # no 18:00 reel on Saturday and Sunday (user, 12 Dec 2026); one-off reels_special still post at their own time
+  every_days: 1            # daily from 8 Dec 2026 (user, 7 Dec): Mishti and Mumma reels fill the days between; bank order pp07 8 Dec, r047 9 Dec, pp12 10 Dec, then (weekends off from 12 Dec) pp06 Mon 14, pp14 Wed 16, pp18 Fri 18 Dec
   days_from: "2026-12-08"
 
 reels_poem:                # poem reels from reels/bank_poem.yaml, every other day from 3 Dec 2026 (set by the user 3 Dec)
@@ -53,7 +54,8 @@ reels_poem:                # poem reels from reels/bank_poem.yaml, every other d
   share_to_feed: true
   cover_ms: 1000
   low_bank_days: 2
-  skip_dates: ["2026-12-09", "2026-12-13"]   # r047 Papa-Beta takes 9 Dec (user, 6 Dec); pp14 takes 13 Dec (one reel a day), so r051 posts 15 Dec, r052 17 Dec, r053 19 Dec
+  skip_dates: ["2026-12-09", "2026-12-13"]   # r047 Papa-Beta takes 9 Dec (user, 6 Dec); 13 Dec is a Sunday; r051 posts Tue 15 Dec, r052 Thu 17 Dec, r053 Mon 21 Dec (Sat 19 Dec skipped)
+  skip_weekdays: [5, 6]    # no 18:00 reel on Saturday and Sunday (user, 12 Dec 2026)
 
 reels_special:              # one-off reels at their own time from reels/bank_special.yaml (r048 Tent ya Phone, Sat 12 Dec 2026 10:45 IST, set by the user 10 Dec)
   publish_time: "10:45"    # the 10:00 IST scheduled run waits for this; the 18:00 daily reel still posts the same day
