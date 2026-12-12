@@ -1044,5 +1044,16 @@
       "story_id": "18120425102603136"
     }
   ],
-  "low_reels_poem_warned": "2026-12-07"
+  "low_reels_poem_warned": "2026-12-07",
+  "reels_special": [
+    {
+      "id": "r048",
+      "date": "2026-12-12",
+      "slot": "10:45",
+      "keyword": "TENT",
+      "media_id": "18074919224788158",
+      "posted_at": "2026-12-12T05:15:53.478630+00:00",
+      "story_id": "18164633656516044"
+    }
+  ]
 }
