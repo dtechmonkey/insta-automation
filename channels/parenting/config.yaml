@@ -41,7 +41,7 @@ reels:                     # one a day from reels/bank.yaml; .github/workflows/p
   share_to_feed: true      # also show it in the grid and feed
   cover_ms: 1000           # cover frame, once the hook text has faded in
   low_bank_days: 3         # open a GitHub issue when fewer ready Reels remain
-  skip_dates: ["2026-12-07", "2026-12-11", "2026-12-15", "2026-12-18", "2026-12-22"]   # IST dates with no auto Reel: these belong to the poem lane (r041 7 Dec, r040 11 Dec, r051 15, r052 18, r053 22 Dec; all moved a day by the user on 16 Dec so r055 could post 16 Dec)
+  skip_dates: ["2026-12-07", "2026-12-11", "2026-12-15", "2026-12-16", "2026-12-18", "2026-12-22"]   # IST dates with no auto Reel: these belong to the poem lane (r041 7 Dec, r040 11 Dec, r051 15, r052 18, r053 22 Dec; all moved a day by the user on 16 Dec so r055 could post 16 Dec; 16 Dec is listed because the PC itself posts r055 at 20:30, user)
   skip_weekdays: [5, 6]    # no 18:00 reel on Saturday and Sunday (user, 12 Dec 2026); one-off reels_special still post at their own time
   every_days: 1            # daily from 8 Dec 2026 (user, 7 Dec): Mishti and Mumma reels fill the days between; bank order pp07 8 Dec, r047 9 Dec, pp12 10 Dec, then (weekends off from 12 Dec) pp06 Mon 14, r055 Wed 16, pp14 Thu 17, pp18 Mon 21 Dec
   days_from: "2026-12-08"
