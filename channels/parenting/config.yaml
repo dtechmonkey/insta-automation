@@ -31,6 +31,11 @@ keyword_replies:           # comment replies for keywords that aren't a printabl
     - "Yay! 🌿 Get your free 7 days at letmetry.co.in/free-sample (link in our bio)"
     - "Sending it your way 💛 The free 7-day copy is in our bio link. Happy playing!"
     - "Done! 🌿 Tap the link in our bio for your free 7-day activity book"
+  TORCH:                    # r057 Torch ya Screen (17 Dec 2026): same free 7-day e-book as BOOK
+    - "Here you go 💛 Tap the link in our bio for your free 7-day activity book"
+    - "Yay! 🌿 Get your free 7 days at letmetry.co.in/free-sample (link in our bio)"
+    - "Sending it your way 💛 The free 7-day copy is in our bio link. Happy playing!"
+    - "Done! 🌿 Tap the link in our bio for your free 7-day activity book"
 printables_url: "https://dtechmonkey.github.io/insta-automation/printables/"   # put this in the Instagram bio
 story: true               # also share each post's cover as a "New post" Story
 low_queue_days: 3          # open a GitHub issue when fewer days of ready posts remain
