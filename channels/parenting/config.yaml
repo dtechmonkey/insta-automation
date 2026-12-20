@@ -41,6 +41,11 @@ keyword_replies:           # comment replies for keywords that aren't a printabl
     - "Yay! 🌿 Get your free 7 days at letmetry.co.in/free-sample (link in our bio)"
     - "Sending it your way 💛 The free 7-day copy is in our bio link. Happy playing!"
     - "Done! 🌿 Tap the link in our bio for your free 7-day activity book"
+  DEEWAR:                   # r059 Phone ki Deewar (20 Dec 2026): same free 7-day e-book as BOOK
+    - "Here you go 💛 Tap the link in our bio for your free 7-day activity book"
+    - "Yay! 🌿 Get your free 7 days at letmetry.co.in/free-sample (link in our bio)"
+    - "Sending it your way 💛 The free 7-day copy is in our bio link. Happy playing!"
+    - "Done! 🌿 Tap the link in our bio for your free 7-day activity book"
 printables_url: "https://dtechmonkey.github.io/insta-automation/printables/"   # put this in the Instagram bio
 story: true               # also share each post's cover as a "New post" Story
 low_queue_days: 3          # open a GitHub issue when fewer days of ready posts remain
@@ -68,9 +73,9 @@ reels_poem:                # poem reels from reels/bank_poem.yaml, every other d
   skip_weekdays: [5, 6]    # no 18:00 reel on Saturday and Sunday (user, 12 Dec 2026)
 
 reels_special:              # one-off reels at their own time from reels/bank_special.yaml (r048 Tent ya Phone, Sat 12 Dec 2026 10:45 IST, set by the user 10 Dec; r058 Barf ya Phone Sat 19 Dec 10:45, user 19 Dec)
-  publish_time: "10:45"    # the 10:00 IST scheduled run waits for this; the 18:00 daily reel still posts the same day
+  publish_time: "18:00"    # r059 Phone ki Deewar posts Sun 20 Dec 2026 at 18:00 IST (user, 20 Dec; was 10:45 for r048/r058). The run waits for this time.
   every_days: 7            # counted from days_from, so nothing posts on the days before it
-  days_from: "2026-12-12"
+  days_from: "2026-12-20"   # was 2026-12-12; r059 on Sun 20 Dec
   story: true
   share_to_feed: true
   cover_ms: 1000
