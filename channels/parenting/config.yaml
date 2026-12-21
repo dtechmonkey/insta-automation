@@ -81,6 +81,15 @@ reels_special:              # one-off reels at their own time from reels/bank_sp
   cover_ms: 1000
   low_bank_days: 0         # no "bank low" issue: this lane is empty most of the time
 
+reels_activity:             # "5-thing" activity reels (kids series, boy and girl alternating) from reels/bank_activity.yaml (set by the user 21 Dec 2026)
+  publish_time: "10:45"    # IST, daily from Tue 22 Dec 2026 (user, 21 Dec). Own job: .github/workflows/parenting-reel-activity.yml (a PC task starts it ~10:15)
+  every_days: 1
+  days_from: "2026-12-22"
+  story: true
+  share_to_feed: true
+  cover_ms: 1000           # cover frame: the hook text is up by 1 s
+  low_bank_days: 1         # open an issue when the next day has no approved activity reel
+
 brand:
   cream: "#FBF6EE"
   ink: "#3D3A35"          # body text

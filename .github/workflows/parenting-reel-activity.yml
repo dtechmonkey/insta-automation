@@ -1,0 +1,56 @@
+# Let Me Try (parenting): one "5-thing" activity reel a day at 10:45 IST from channels/parenting/reels/bank_activity.yaml
+# (config reels_activity; set by the user 21 Dec 2026), plus its Story. Its own job, so a manual start at ~10:15 cannot
+# post the 18:00 lanes early. Cron times are UTC (IST = UTC + 5:30):
+#   04:45 UTC = 10:15 IST start; run_posts.py waits for 10:45 (a PC task also starts it at ~10:15, GitHub cron runs late)
+#   06:00 UTC = 11:30 IST check: posts the reel if 10:45 failed, or only its Story if that failed
+name: Let Me Try - activity reel
+
+on:
+  schedule:
+    - cron: "45 4 * * *"
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: "Have Instagram check every ready activity reel, posting nothing", default: true, type: boolean }
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: parenting-post
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install requests PyYAML Jinja2 python-dotenv playwright tzdata imageio-ffmpeg
+
+      - name: Publish activity reel (reels_activity in config.yaml, 10:45 IST)
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID_PARENTING }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_PARENTING }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          python run_posts.py --channel parenting --reel --lang activity
+          ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+
+      - name: Commit history
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add channels/parenting/history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "post: parenting activity reel"
+            for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 5; done
+          fi
