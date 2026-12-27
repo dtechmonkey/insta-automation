@@ -816,9 +816,17 @@
       "keyword": "BOOK",
       "posted_at": "2026-12-26T09:48:01.782945+00:00",
       "media_id": "17915548656669972"
+    },
+    {
+      "id": "p137",
+      "date": "2026-12-27",
+      "slot": "manual",
+      "keyword": "BOOK",
+      "posted_at": "2026-12-27T10:22:20.124859+00:00",
+      "media_id": "18422407405093274"
     }
   ],
-  "low_queue_warned": "2026-12-26",
+  "low_queue_warned": "2026-12-27",
   "reels": [
     {
       "id": "r003",
