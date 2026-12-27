@@ -75,7 +75,7 @@ reels_poem:                # poem reels from reels/bank_poem.yaml, every other d
 reels_special:              # one-off reels at their own time from reels/bank_special.yaml (r048 Tent ya Phone, Sat 12 Dec 2026 10:45 IST, set by the user 10 Dec; r058 Barf ya Phone Sat 19 Dec 10:45, user 19 Dec)
   publish_time: "18:00"    # r059 Phone ki Deewar posts Sun 20 Dec 2026 at 18:00 IST (user, 20 Dec; was 10:45 for r048/r058). The run waits for this time.
   every_days: 7            # counted from days_from, so nothing posts on the days before it
-  days_from: "2026-12-20"   # was 2026-12-12; r059 on Sun 20 Dec
+  days_from: "2026-12-20"   # r059 Sun 20 Dec; pp21 Kal wali Mishti Sun 27 Dec 18:00 (user, 27 Dec)
   story: true
   share_to_feed: true
   cover_ms: 1000
