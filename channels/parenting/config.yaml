@@ -78,7 +78,7 @@ reels_poem:                # poem reels from reels/bank_poem.yaml, every other d
   skip_weekdays: [5, 6]    # no 18:00 reel on Saturday and Sunday (user, 12 Dec 2026)
 
 reels_special:              # one-off reels at their own time from reels/bank_special.yaml (r048 Tent ya Phone, Sat 12 Dec 2026 10:45 IST, set by the user 10 Dec; r058 Barf ya Phone Sat 19 Dec 10:45, user 19 Dec)
-  publish_time: "13:10"    # r091 two balls posts Sat 2 Jan 2027 at once (user, 2 Jan); set back to 18:00 for the next one. Before: r059 Phone ki Deewar posts Sun 20 Dec 2026 at 18:00 IST (user, 20 Dec; was 10:45 for r048/r058). The run waits for this time.
+  publish_time: "18:00"    # back to 18:00 after r091 two balls posted Sat 2 Jan 2027 at 13:10 (user, 2 Jan). Before: r059 Phone ki Deewar posts Sun 20 Dec 2026 at 18:00 IST (user, 20 Dec; was 10:45 for r048/r058). The run waits for this time.
   every_days: 7            # counted from days_from, so nothing posts on the days before it
   days_from: "2027-01-02"   # r091 Sat 2 Jan 2027. Before: r059 Sun 20 Dec; pp21 Kal wali Mishti Sun 27 Dec 18:00 (user, 27 Dec)
   story: true
